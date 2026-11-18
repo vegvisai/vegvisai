@@ -3,8 +3,33 @@
   "name": "ai.vegvis/vegvisai",
   "title": "VegvisAI guide",
   "description": "Open guide to businesses in any country, plus Norwegian public services and parties. Never ranks.",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "websiteUrl": "https://vegvis.ai/",
+  "icons": [
+    {
+      "src": "https://vegvis.ai/brand/icon-256.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    },
+    {
+      "src": "https://vegvis.ai/brand/mark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ],
+      "theme": "light"
+    },
+    {
+      "src": "https://vegvis.ai/brand/mark-dark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ],
+      "theme": "dark"
+    }
+  ],
   "repository": {
     "url": "https://github.com/vegvisai/vegvisai",
     "source": "github",

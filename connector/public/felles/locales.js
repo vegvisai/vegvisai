@@ -327,6 +327,7 @@ export const LOCALES = {
    "paths": {
     "home": "/no/",
     "why": "/no/bakgrunn/",
+    "direction": "/no/retning/",
     "ownership": "/no/eierskap/",
     "privacy": "/no/personvern/",
     "press": "/no/presse/",

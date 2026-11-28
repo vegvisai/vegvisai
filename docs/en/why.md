@@ -95,4 +95,4 @@ See how AI assistants read your site today, with concrete fixes.](https://vegvis
 
 Toolkit, templates and the guide connector on GitHub.](https://github.com/vegvisai/vegvisai)
 
-Who should own the road? Read about [ownership and the draft articles](ownership.md).
+Who should own the road? Read about [ownership and the draft articles](ownership.md). What comes next? Read [where we are going](direction.md).

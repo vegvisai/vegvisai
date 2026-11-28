@@ -30,6 +30,10 @@ The business card always lives on the business's own domain. The index only hold
 | [`tools/ai-check/`](tools/ai-check/) | Test set for prompt injection, used by the AI check | Apache 2.0 |
 | [`website/`](website/) | Landing page and guides as a website | Apache 2.0 |
 
+## Where we are going
+
+A direction, not a launch: AI integrations that make it easier to be a customer. Businesses build their own; where they have not yet, the community may build unofficial ones, always marked as such, and the customer always pays at the business. Builders and businesses are encouraged to help each other. Nothing of this can be used yet, and the rules are plans. Read [the direction](docs/en/direction.md) ([Norwegian](docs/no/direction.md)) and tell us what you think: contact@vegvis.ai.
+
 ## Join the dugnad
 
 *Dugnad* · /ˈdʉːɡnɑd/ or «DOOG-nahd» · is Norwegian for unpaid work done together, like neighbours fixing the road they all use.

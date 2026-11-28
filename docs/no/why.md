@@ -95,4 +95,4 @@ Se hvordan AI-assistenter leser nettsiden din i dag, med konkrete forbedringer.]
 
 Byggesett, maler og veiviser-connectoren på GitHub.](https://github.com/vegvisai/vegvisai)
 
-Hvem skal eie veien? Les om [eierskap og utkastet til vedtekter](ownership.md).
+Hvem skal eie veien? Les om [eierskap og utkastet til vedtekter](ownership.md). Hva kommer etterpå? Les [hvor vi skal](direction.md).

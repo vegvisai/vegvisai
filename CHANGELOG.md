@@ -4,6 +4,7 @@ What changed in VegvisAI, newest first. The same list is on the website: [vegvis
 
 ## Unreleased
 
+- New page «Where we are going» (`/direction/`, `/no/retning/`, `docs/en/direction.md`): direction for integrations built by businesses and, as unofficial ones, by the community. A plan, nothing to use yet.
 - Connector 1.5.2: the MCP registry entry (`connector/server.json`) has icons (PNG 256x256, SVG for light and dark themes).
 
 ## v1.5.1, 24 October 2026: counts per channel, Meta crawlers, privacy list

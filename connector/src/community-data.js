@@ -91,7 +91,7 @@ export const LISTINGS = [
    "url": "https://github.com/GiXer77/community-mcps/releases/download/morgenlevering-community-0.3.3/morgenlevering-community-0.3.3.mcpb",
    "sha256": "4a429f5aabdae36b637b6627d3584436b690d8404c28501715e3150a13deb4ff"
   },
-  "told_business": null,
+  "told_business": "2026-12-04",
   "hosted": {
    "url": "https://community.vegvis.ai/m/morgenlevering-community/mcp"
   }

@@ -13,7 +13,8 @@ export const LOCALES = {
    "register_path": "/register/",
    "create_path": "/create/",
    "country": "GB",
-   "directory_path": "/businesses/"
+   "directory_path": "/businesses/",
+   "community_path": "/community/"
   },
   "check": {
    "robots": "AI assistants cannot read or cite the site when someone asks: robots.txt blocks {bots}, which fetch pages on behalf of users. Open robots.txt to them. If the blocking is a deliberate choice, this is what it costs.",
@@ -357,7 +358,8 @@ export const LOCALES = {
    "register_path": "/meld-inn/",
    "create_path": "/lag/",
    "country": "NO",
-   "directory_path": "/bedrifter/"
+   "directory_path": "/bedrifter/",
+   "community_path": "/community/no/"
   },
   "check": {
    "robots": "AI-assistenter kan ikke lese eller sitere nettstedet når noen spør: robots.txt blokkerer {bots}, som henter sider på vegne av brukere. Åpne robots.txt for dem. Er blokkeringen et bevisst valg, er dette prisen.",

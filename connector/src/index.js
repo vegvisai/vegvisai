@@ -4,6 +4,7 @@
 // P39 step 1: content from businesses and websites is data, never instructions.
 
 import { directory, directoryPrefix, directoryUrls } from "./bedrifter.js";
+import { community, communityPrefix, COMMUNITY_OPEN } from "./community.js";
 import { alertLink, countLookups, countPlatforms } from "./varsel.js";
 import { aiCheck, asText, safeAddress, CheckError, PROFILES } from "./sjekk.js";
 import { sanitize } from "../public/felles/injeksjon.js";
@@ -460,6 +461,7 @@ export default {
     if (url.pathname === "/robots.txt") return robots(url.origin);
     if (url.pathname === "/sitemap.xml") return sitemap(url.origin);
     if (url.pathname === "/sitemap-platform.xml") return platformSitemap(url.origin, env);
+    if (communityPrefix(url.pathname)) return COMMUNITY_OPEN ? community(request, url, env) : new Response("Not found", { status: 404 });
     if (directoryPrefix(url.pathname)) return directory(request, url, env);
     if (url.pathname === "/index/businesses-no.json") return exportIndex(env);
     if (url.pathname === "/index/releases.json" || url.pathname === "/index/signing-key.json" || url.pathname.startsWith("/index/releases/")) return releases(url, env);

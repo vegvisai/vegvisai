@@ -4,6 +4,10 @@ What changed in VegvisAI, newest first. The same list is on the website: [vegvis
 
 ## Unreleased
 
+- Community open (4 December 2026): `/community/` and `/community/no/` list unofficial integrations, kept apart from the official index; the first is for morgenlevering.no (Espen Brathaug, `GiXer77/community-mcps`), hosted at `community.vegvis.ai` and as a `.mcpb`. Listing by pull request: `community/` (rules, build) and `community/kit/` (the kit for builders).
+- `PLEDGE.md` rewritten (4 December 2026): seven short principles; points 2 and 3 never get weaker. `/ownership/` follows it in the first person. Privacy page: hosted community integrations.
+- «Where we are going» corrected (29 November 2026): no call for views before opening; the sentence about a lawyer's review is taken out; telling the business is encouraged, not a condition; the sign-in text for the phone is corrected.
+- «How we choose» (29 November 2026): removals are public; the page no longer promises the date and the reason for each one.
 - New page «Where we are going» (`/direction/`, `/no/retning/`, `docs/en/direction.md`): direction for integrations built by businesses and, as unofficial ones, by the community. A plan, nothing to use yet.
 - Connector 1.5.2: the MCP registry entry (`connector/server.json`) has icons (PNG 256x256, SVG for light and dark themes).
 

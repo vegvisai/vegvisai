@@ -88,7 +88,7 @@ def attr(v):
 
 
 # page -> (template, published page name, namespace the page script reads)
-PAGES = {"check": "check", "register": "register", "create": "create", "directory": "directory"}
+PAGES = {"check": "check", "register": "register", "create": "create", "directory": "directory", "community": "community"}
 
 
 def website():
@@ -143,6 +143,7 @@ def render_pages(locales):
             paths = {p: page_path(meta, p) for p in PAGES}
             paths["howWeChoose"] = site_path(meta, "how-we-choose", "/docs/how-we-choose/")
             paths["addToSite"] = site_path(meta, "add-to-website", "/docs/add-to-your-website/")
+            paths["direction"] = site_path(meta, "direction", "/direction/")
             t = {k: fill_paths(v, paths) for k, v in t.items()}
             others = [locales[c]["_meta"] for c in locales if c != code]
             countries = d["countries"]

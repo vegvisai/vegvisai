@@ -4,9 +4,9 @@ Ownership and principles
 
 # A road owned by many, steered by its principles
 
-VegvisAI should not be owned by us, or by any single company, in the long run. We are looking for owners who together can steward the platform, in an ownership form that protects and strengthens its principles.
+I run VegvisAI from Oslo today. In the long run it should not be owned by me, or by any single company. I am looking for owners who together can steward it, in a form that protects its principles.
 
-## Who we are looking for
+## Who I am looking for
 
 Owners who, together, can carry the platform further:
 
@@ -14,64 +14,55 @@ Owners who, together, can carry the platform further:
 - **Organisations** that represent businesses, industries or consumers
 - People and companies who can contribute **operations, code, knowledge or capital**
 
-No single owner, and no group of owners, should be able to take control. The large should not dominate the small, and the small should not block the large. Together the owners guard the principles below and make the platform stronger over time.
+No single owner, and no group of owners, should be able to take control. The large should not dominate the small, and the small should not block the large.
 
 ## How we get there
 
 | Step | Owner | When |
 | --- | --- | --- |
-| 1 | The founders | Now, while we build |
-| 2 | A company set up by the founders, **temporarily** | When there is commercial interest |
-| 3 | A neutral owner: we aim for a **cooperative** owned by its members. An association, or a foundation as guardian, can also be discussed | When enough owners are ready. The form is decided together with them |
+| 1 | Me, as a private person | Now, while I build |
+| 2 | A limited company, **for a while** | When there is commercial interest |
+| 3 | A neutral owner. I aim for a **cooperative** owned by its members. An association, or a foundation as guardian, can also be discussed | When enough owners are ready. The form is decided together with them |
 
-From the first day, domains, keys and accounts are kept so they can be handed over. The principles apply in every step, and we make a public pledge to them before the platform has a neutral owner.
+## The principles
 
-## Draft articles: the principles
-
-**Draft, principles only.** This is not legal text yet. The final articles are written together with the owners and reviewed before they are adopted.
+These are the same as [my pledge](https://github.com/vegvisai/vegvisai/blob/main/PLEDGE.md). They apply now, and they go with VegvisAI to every owner after me.
 
 1.
 
-**Purpose.** Make it possible for every business to be found and understood by every AI agent, without a middleman taking control of the road to the customer.
+**Purpose.** Businesses and organisations should be found and understood by AI agents, without a middleman owning the road to the customer.
 2.
 
-**Open to all.** All businesses, industries and AI agents, including local models, get the same access on the same terms.
+**Open to all.** Every business, organisation and AI agent can use VegvisAI on the same terms. Being listed is free.
 3.
 
-**Ranking can't be bought.** Ranking, verification and access are never paid for. How the guide chooses and orders results is [published](how-we-choose.md).
+**No paid placement.** Nobody can pay to be shown, or to be shown higher. Quality checks are open to all on the same terms and never decide the order. How results are chosen is [published](how-we-choose.md).
 4.
 
-**Businesses own their data.** The platform never asks for raw data. It only indexes what the business itself publishes.
+**Neutral.** VegvisAI treats everyone alike.
 5.
 
-**Open licences.** The code is Apache 2.0 and the index ODbL. The licences can never be tightened.
+**The business owns its own.** The official index shows what businesses publish themselves. Unofficial integrations from the community are kept apart and clearly marked.
 6.
 
-**Not greedy.** Payment is for work, hosting, measurement, training and certification, never for placement or influence.
+**Open.** The code, the index and the rules for choosing results are open.
 7.
 
-**No dominant owner.** No single owner can gain controlling influence. Member groups (small businesses, large businesses, organisations) have fixed board seats and capped votes.
-8.
+**Funds.** What VegvisAI takes in is meant to cover the cost of running it.
 
-**A locked core.** Changing the purpose or principles 2 to 7, selling the brand, or winding up the platform requires a qualified majority, and may require approval from an independent guardian.
-9.
+## For the neutral owner
 
-**Always movable.** Domains, keys and accounts belong to the owner. Operating agreements have an exit clause, a notice period and a handover plan.
-10.
+Two more principles need several owners, so they go into the articles of the neutral owner:
 
-**Open books.** Articles, accounts, the rules for results and removed listings are public and can be checked.
+- **No dominant owner.** No single owner can gain controlling influence.
+- **A locked core.** Changing the purpose or the principles, selling the brand, or winding up the platform needs a qualified majority.
 
-## Our pledge
+## How the principles change
 
-**Draft for launch.** VegvisAI is owned and run privately by Espen Brathaug. Until a neutral owner takes over, he promises to follow principles 1–6, 9 and 10 from the day we launch. Principles 7 and 8 need several owners and apply to the neutral owner. This is a personal promise made in public; the real guarantee is that the code and the index are open.
-
-1. **Only stricter, never weaker.** The principles will be tightened as we learn, not loosened, and no new rule will break them.
-2. **In the open.** The pledge lives as `PLEDGE.md` in the public repository. Every change is a public commit with a date and a reason.
-3. **Carried forward.** The pledge goes into the articles of every owner that follows: our limited company, and then the neutral owner.
-4. **Your remedy.** If we break it, the code (Apache 2.0) and the index (ODbL) are yours to take. Fork us.
+Points 2 and 3 will not get weaker. Other changes are made in the open, with a date and a reason, as a signed commit to `PLEDGE.md` in the public repository. The code and the index are open, so anyone can carry on if I do not keep it.
 
 ## Interested?
 
-If your business or organisation wants to help own and steward the road to the customer, we would like to talk. Contact: Espen Brathaug, Oslo, Norway, [contact@vegvis.ai](mailto:contact@vegvis.ai).
+If your business or organisation wants to help own and steward the road to the customer, I would like to talk. Espen Brathaug, Oslo, [contact@vegvis.ai](mailto:contact@vegvis.ai).
 
-Read more about [why we build VegvisAI](why.md).
+Read more about [why I build VegvisAI](why.md).

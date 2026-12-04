@@ -6,7 +6,17 @@ Retning
 
 AI-integrasjoner som gjør det enklere å være kunde. Bedriftene bygger sine egne. Der de ikke har begynt, viser fellesskapet hva som er mulig.
 
-**Dette er en retning, ikke en lansering.** Ingenting på denne siden kan brukes ennå. Vi publiserer den tidlig, så bedrifter og byggere kan si hva de mener før noe åpner.
+**Community-delen er åpen fra 4. desember 2026.** Den første integrasjonen er listet under [community](https://vegvis.ai/community/no/). Samtidig har vi endret løftet vårt. Her står hva vi har endret og hvorfor.
+
+## Hva vi har endret, og hvorfor
+
+Til nå har VegvisAI bare listet det bedriftene selv publiserer. Fra 4. desember 2026 har vi også en community-liste: uoffisielle integrasjoner laget av kunder og utviklere, ikke bekreftet av bedriften. Det er en utvidelse av det vi lister, og [løftet](https://github.com/vegvisai/vegvisai/blob/main/PLEDGE.md) er skrevet om for å si det rett ut. Den offisielle indeksen er som før: bare det bedriften selv publiserer, og ingen kan betale for plassering.
+
+Hvorfor? Folk bruker allerede AI-assistenter til hverdagslige gjøremål, og de fleste bedrifter har ikke bygget noe for det ennå. Vi tror det går raskere når kundene får vise hva som er mulig, og at bedriftene følger etter når de ser at det blir brukt.
+
+Vi har ikke spurt bedriftene om lov. De bestemmer likevel over sitt eget: et nei fra bedriften fjerner integrasjonen fra vegvis.ai, uten vilkår.
+
+En tidligere versjon av denne siden sa at planen skulle gjennom hos advokat før første listing. Vi har gått gjennom den juridiske risikoen selv og valgt å gå videre uten. Risikoen er vår.
 
 ## Målet
 
@@ -18,25 +28,21 @@ Den beste integrasjonen er den bedriften lager selv. Verktøyene er åpne og gra
 
 ## Fellesskapet viser vei
 
-Mange bedrifter har ikke begynt. Vi planlegger å la kunder og utviklere bygge uoffisielle integrasjoner for bedrifter de bruker, slik folk bygger integrasjoner for Home Assistant (ingen tilknytning). Målet er å vise hva som er mulig og invitere bedriften til å følge etter, på egne vilkår.
+Mange bedrifter har ikke begynt. Kunder og utviklere kan bygge uoffisielle integrasjoner for bedrifter de bruker, slik folk bygger integrasjoner for Home Assistant (ingen tilknytning). Målet er å vise hva som er mulig og invitere bedriften til å følge etter, på egne vilkår.
 
 ## Hjelp hverandre
 
-Vi oppfordrer byggere og bedrifter til å snakke sammen. Byggeren har vist hva som er mulig, sett fra kundens side. Bedriften kjenner sine egne systemer og kan si hva som er riktig, hva som mangler, og hva den ikke ønsker. Byggere oppfordres til å si fra til bedriften før de lister noe. Vi kan ikke garantere at det skjer, eller at beskjeden når fram, men vi oppfordrer til det og ser på om vi kan sende et varsel selv. Hver integrasjon lenker til byggerens side på GitHub, så bedriften vet hvor den kan ta kontakt. En bedrift som vil, kan gi byggeren et bedre grensesnitt, be om endringer, eller overta integrasjonen. Hva de to avtaler seg imellom, er deres sak. VegvisAI tar ingen andel, og samarbeid gir aldri bedre plassering.
+Vi oppfordrer byggere og bedrifter til å snakke sammen. Byggeren har vist hva som er mulig, sett fra kundens side. Bedriften kjenner sine egne systemer og kan si hva som er riktig, hva som mangler, og hva den ikke ønsker. Byggere oppfordres til å si fra til bedriften før de lister noe. Vi gjør det enkelt, men det er ikke et vilkår for å bli listet, fordi vi ikke kan garantere at en melding kommer fram eller blir besvart. Et nei fra bedriften gjelder alltid, når det enn kommer. Hver integrasjon lenker til byggerens side på GitHub, så bedriften vet hvor den kan ta kontakt. En bedrift som vil, kan gi byggeren et bedre grensesnitt, be om endringer, eller overta integrasjonen. Hva de to avtaler seg imellom, er deres sak. VegvisAI tar ingen andel, og samarbeid gir aldri bedre plassering.
 
-## Reglene vi planlegger
+## Reglene
 
 - **Alltid merket uoffisiell.** Integrasjoner fra fellesskapet ligger adskilt fra de offisielle og ser aldri ut som om bedriften har laget dem.
 - **Du betaler, hos bedriften.** Regelen for alle listede integrasjoner: den kan gjøre det du selv kunne gjort på din egen konto, for eksempel registrere en bestilling etter at du har bekreftet den. Den skal aldri betale. Betalingen skjer i bedriftens egen kasse.
-- **Innloggingen din er din.** VegvisAI ser aldri brukernavnet eller passordet ditt. På en datamaskin blir alt på din egen maskin. På en telefon går en forseglet nøkkel for økten din gjennom vår server på vei til bedriften. Vi lagrer den ikke i lesbar form og leser den ikke.
+- **Innloggingen din er din.** VegvisAI ser aldri brukernavnet eller passordet ditt. Kjører integrasjonen på din egen maskin, blir innloggingen der. Bruker du den gjennom serveren vår, slik at den virker både på telefonen og PC-en, går en forseglet nøkkel for økten din gjennom serveren på vei til bedriften. Vi lagrer den ikke i lesbar form, og bruker den bare til å sende forespørselen din videre til bedriften.
 - **Bedriften bestemmer.** En bedrift kan overta en integrasjon fra fellesskapet som sin egen, lage en ny offisiell, la den stå, eller be oss fjerne den. Ber den om det, fjerner vi den fra vegvis.ai. Siden sier da bare at den ble fjernet etter ønske fra bedriften, og hvem som bygget den.
 - **Åpne tall.** Vi planlegger å vise hvor mye hver integrasjon brukes. Bare antall, aldri hvem eller hva, og aldri tall som er så små at de peker på én person. Tallene påvirker aldri hvem som vises eller i hvilken rekkefølge.
-- **Vi bygger dem ikke selv.** VegvisAI gir verktøyene og listen. Grunnleggeren kan bygge som privatperson, under eget navn og på samme vilkår som alle andre.
+- **Vi bygger dem ikke selv.** VegvisAI gir verktøyene og listen. Grunnleggeren bygger som privatperson, under eget navn og på samme vilkår som alle andre. Den første som er listet, er bygget av ham, og siden sier det.
 
-## Før noe åpner
+## Ta kontakt
 
-Reglene over er planer og kan endres. Før den første uoffisielle integrasjonen med kundens innlogging listes, går planen gjennom hos advokat. Veiviseren selv indekserer fortsatt bare det bedriften publiserer, og ingenting kan kjøpes. Integrasjoner fra fellesskapet er en egen del, laget av andre og merket slik. Trenger [løftet](https://github.com/vegvisai/vegvisai/blob/main/PLEDGE.md) vårt en presisering før den delen åpner, legger vi den til åpent.
-
-## Si hva du mener
-
-Driver du en bedrift og har en mening om dette, for eller mot? Har du lyst til å bygge? Skriv til [contact@vegvis.ai](mailto:contact@vegvis.ai).
+Har du lyst til å bygge? Driver du en bedrift og vil lage din egen integrasjon, eller lurer du på noe? Skriv til [contact@vegvis.ai](mailto:contact@vegvis.ai).

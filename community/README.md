@@ -1,0 +1,33 @@
+# The community part: listings by pull request
+
+Unofficial integrations (MCPs) made by customers and developers for businesses they use. They are listed on vegvis.ai under `/community/`, kept apart from the official index and always marked unofficial. The builder keeps the code in their own repository. A pull request here adds one small file that points to it.
+
+| File | What |
+| --- | --- |
+| `mcps/<domain>/<name>.json` | One listing: the business (name, domain, organisation number), the builder and their GitHub, the repository, folder and full commit, sha256 of the four files, the tools, every write, the result of the builder's test, the release file if there is one, the hosted address if it runs on the VegvisAI server, and the date the business was told |
+| `removed.json` | Businesses that asked to have their community MCPs removed: `{domain, business, builder, date, repository}`. A domain here is never built, and the front page names it as removed at the business's request, with the repository as text, not a link |
+| `check.mjs` | The rules for a listing. `--fetch` also reads the builder's repository at the commit and compares every file, and `runtime.mjs` with the kit's own |
+| `build.mjs` | Makes `../connector/src/community-data.js` for the pages. A listing with problems stops the build |
+| `workflow-community.yml` | The check for pull requests |
+
+## The opening switch
+
+`launch.json` → `community_open`. Until it is true, `build.mjs` builds no listing into the Worker and `/community/` answers 404. `node build.mjs --preview` builds the listings in and opens the pages (still noindex), for a test deploy only.
+
+## What the builder does
+
+1. Make the MCP with the community MCP kit, test and pack it.
+2. Push it to your own public repository. Optional: a release tagged `<name>-<version>` with the `.mcpb`.
+3. Make the listing file with the kit's `listing.mjs` and save it as `community/mcps/<domain>/<name>.json`.
+4. Tell the business. The kit's `letter.mjs` writes a draft. Up to you.
+5. Open the pull request. The check runs, and a person at VegvisAI approves.
+
+A listing is locked to one commit, so a new version needs a new pull request.
+
+## What the rules refuse
+
+A listing that pays or does not say `never_pays`; a host that is not on the business's own domain; a branch or tag instead of a commit; a repository that is not the builder's own; a writing tool without declared writes; a Norwegian business without an organisation number; a builder's test that did not pass both ways; files that differ from the repository at the commit; a changed kit runtime; a hosted address that is not on the VegvisAI server.
+
+## Pages (`../connector/src/community.js`)
+
+`/community/` (English) and `/community/no/` (Norwegian): the front page with the mark, the rules, the businesses in random order and the removed ones. `/community/<domain>/`: one business. `/community/<domain>/<name>/`: one integration, with the label, the builder and code, what it can do, that it never pays, how to use it (for a hosted integration: «Add to Claude», step by step guides written by VegvisAI and what happens to the sign-in), what was checked, whether the business was told, and the box «Are you <business>?» with a link to the builder and removal by e-mail. Texts in `../locales/` under `pages.community`.

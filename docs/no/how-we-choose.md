@@ -40,7 +40,7 @@ Agenten får beskjed om at rekkefølgen ikke betyr noe, så den kan velge sammen
 
 ## 4. Fjerning
 
-En oppføring fjernes når visittkortet er borte fra domenet, registeret viser konkurs eller avvikling, eller et alvorlig injeksjonsfunn ikke blir rettet. Hver fjerning er offentlig, med dato og grunn, og bedriften kan komme tilbake når grunnen er borte.
+En oppføring fjernes når visittkortet er borte fra domenet, registeret viser konkurs eller avvikling, eller et alvorlig injeksjonsfunn ikke blir rettet. Fjerningene er offentlige, og bedriften kan komme tilbake når grunnen er borte.
 
 ## 5. Slik kan du sjekke
 

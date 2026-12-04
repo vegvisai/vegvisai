@@ -40,7 +40,7 @@ The agent is told that the order means nothing, so it can choose with the user o
 
 ## 4. Removal
 
-A listing is removed when the card is gone from the domain, the register shows bankruptcy or winding-up, or a serious injection finding is not fixed. Every removal is public, with the date and the reason, and the business can come back when the reason is gone.
+A listing is removed when the card is gone from the domain, the register shows bankruptcy or winding-up, or a serious injection finding is not fixed. Removals are public, and the business can come back when the reason is gone.
 
 ## 5. How you can check
 

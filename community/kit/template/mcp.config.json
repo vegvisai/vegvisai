@@ -1,0 +1,28 @@
+{
+  "name": "example-bakery-community",
+  "version": "0.1.0",
+  "business": "Eksempel Bakeri AS",
+  "domain": "eksempelbakeri.no",
+  "allowed_host": "api.eksempelbakeri.no",
+  "api_base": "https://api.eksempelbakeri.no",
+  "shop_url": "https://eksempelbakeri.no",
+  "description": "Opening hours, products and your own orders at Eksempel Bakeri. Read only.",
+  "builder": "your GitHub name",
+  "source": "https://github.com/<you>/<repo>",
+  "min_gap_ms": 1000,
+  "cache_ms": 900000,
+  "sign_in": {
+    "env": "EKSEMPELBAKERI_TOKEN",
+    "file": "~/.config/vegvis/eksempelbakeri-token",
+    "header": "Authorization",
+    "scheme": "Bearer",
+    "pattern": "^[A-Za-z0-9._-]+$",
+    "title": "Eksempel Bakeri sign-in key",
+    "how_to": "Sign in on eksempelbakeri.no. Explain here, in plain words, where the user finds the key. Never ask for it in a chat.",
+    "how_to_short": "see the MCP's page on vegvis.ai"
+  },
+  "tests": {
+    "open": [{ "tool": "opening_hours", "args": {} }],
+    "signed_in": [{ "tool": "my_orders", "args": { "limit": 3 } }]
+  }
+}

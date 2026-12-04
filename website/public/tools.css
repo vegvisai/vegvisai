@@ -54,3 +54,6 @@
 .tool .bedrifter li { border-top: 1px solid var(--line); padding: 1rem 0; }
 .tool .bedrifter h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
 .tool .bedrifter p { margin: .2rem 0; }
+
+/* The community part (P65): the mark that says a page is unofficial, on every community page. */
+.community-mark { border: 2px solid var(--orange); background: var(--soft); color: var(--ink); padding: .7rem 1rem; border-radius: 10px; }

@@ -4,7 +4,7 @@
 
 const PLATFORM = [
   /^\/mcp\/?$/, /^\/api\//, /^\/index\//, /^\/\.well-known\//, /^\/felles\//,
-  /^\/(sjekk|check|lag|create|meld-inn|register|eksempel|example|bedrifter|businesses)(\/|$)/,
+  /^\/(sjekk|check|lag|create|meld-inn|register|eksempel|example|bedrifter|businesses|community)(\/|$)/,
   /^\/(llms\.txt|robots\.txt|sitemap\.xml|sitemap-platform\.xml)$/,
 ];
 

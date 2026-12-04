@@ -4,6 +4,7 @@ What changed in VegvisAI, newest first. The same list is on the website: [vegvis
 
 ## Unreleased
 
+- Front page: community section and «Community» in the menu; «never for sale» reads ranking, placement and access. Blog post «When customers build what businesses have not had time to» (4 December 2026).
 - Community open (4 December 2026): `/community/` and `/community/no/` list unofficial integrations, kept apart from the official index; the first is for morgenlevering.no (Espen Brathaug, `GiXer77/community-mcps`), hosted at `community.vegvis.ai` and as a `.mcpb`. Listing by pull request: `community/` (rules, build) and `community/kit/` (the kit for builders).
 - `PLEDGE.md` rewritten (4 December 2026): seven short principles; points 2 and 3 never get weaker. `/ownership/` follows it in the first person. Privacy page: hosted community integrations.
 - «Where we are going» corrected (29 November 2026): no call for views before opening; the sentence about a lawyer's review is taken out; telling the business is encouraged, not a condition; the sign-in text for the phone is corrected.

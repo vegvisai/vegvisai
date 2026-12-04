@@ -39,7 +39,8 @@
   "about_link": "About us",
   "contact_link": "Contact",
   "work_link": "What we do",
-  "blog": "Blog"
+  "blog": "Blog",
+  "community": "Community"
  },
  "check": {
   "robots": "AI assistants cannot read or cite the site when someone asks: robots.txt blocks {bots}, which fetch pages on behalf of users. Open robots.txt to them. If the blocking is a deliberate choice, this is what it costs.",

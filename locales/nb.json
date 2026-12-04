@@ -32,7 +32,8 @@
    "blog-helpers": "/no/blogg/gjor-kundene-ai-lesbare/",
    "agent-test": "/no/guider/test-med-ai-agenter/",
    "agent-rules": "/no/guider/regler-for-ai-agenter/",
-   "blog-agents": "/no/blogg/apen-for-ai-agenter/"
+   "blog-agents": "/no/blogg/apen-for-ai-agenter/",
+   "blog-community": "/no/blogg/nar-kundene-bygger/"
   },
   "check_path": "/sjekk/",
   "register_path": "/meld-inn/",
@@ -67,7 +68,8 @@
   "about_link": "Om oss",
   "contact_link": "Kontakt",
   "work_link": "Hva vi gjør",
-  "blog": "Blogg"
+  "blog": "Blogg",
+  "community": "Community"
  },
  "check": {
   "robots": "AI-assistenter kan ikke lese eller sitere nettstedet når noen spør: robots.txt blokkerer {bots}, som henter sider på vegne av brukere. Åpne robots.txt for dem. Er blokkeringen et bevisst valg, er dette prisen.",

@@ -44,9 +44,9 @@ export function howToAdd(name, url) {
     },
     chatgpt: {
       steps: [
-        "On chatgpt.com on a computer: Settings, then Apps & Connectors, then Advanced settings, and turn on Developer mode (the menu names can change).",
-        "Create a new connector, give it a name and paste the address above, then sign in on the page that opens, if it asks.",
-        "Start a new chat and choose the connector there.",
+        "In ChatGPT (in the browser or the app): open Plugins, press +, and choose Add custom MCP server. If it is not there, the plan or the workspace's admin settings may not allow custom servers yet (the menu names can change).",
+        "Name it, paste the address above as the server URL and choose OAuth if asked. Read the warning, choose to continue, then Create as a plugin.",
+        "Sign in on the page that opens, if it asks, approve the access and install the plugin. Then choose it in a chat.",
       ],
     },
     other_apps: "Any app that supports remote MCP servers: add the address above as a remote MCP server.",
@@ -110,7 +110,7 @@ export async function findIntegration({ business, need } = {}, origin, { listing
     found: community.length + official.length + pub.length,
     integrations: shuffle([...community.map((l) => communityEntry(l, origin)), ...official.map(officialEntry)]),
     public_services: pub.length ? { label: PUBLIC_LABEL, order: "Alphabetical, kept apart from businesses and never ranked against them.", entries: pub } : undefined,
-    how: "Random order; nothing here is ranked or bought. For a community integration with usable_here true, call integration_tools, then use_integration for tools that need no sign-in. Tools that need the person's own sign-in work only after the person adds the integration directly (add_directly); how_to_add has a ready Claude link and the steps for ChatGPT.",
+    how: "Random order; nothing here is ranked or bought. For a community integration with usable_here true, call integration_tools, then use_integration for tools that need no sign-in. Tools that need the person's own sign-in work only after the person adds the integration directly (add_directly); how_to_add has a ready Claude link and the steps for ChatGPT (Plugins).",
   };
 }
 

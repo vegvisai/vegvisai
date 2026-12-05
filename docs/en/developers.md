@@ -61,7 +61,7 @@ A read-only MCP server using Streamable HTTP. No sign-up, no key.
 | `find_public_help` | `topic` (e.g. consumer, health, tax, all) and/or `municipality` | Links to free public services in Norway from the open index: 53 entries for state agencies and services, and all 357 municipalities |
 | `ai_check` | `url`, optional `profile`: business, government, organisation | Checks how a website looks to AI assistants, by the yardstick that fits: business, public body or organisation (NGO, party, association). Score out of 100, points per check and fixes. A site that does not answer gets no score |
 
-Add it to Claude as a custom connector, to ChatGPT in developer mode, or to any MCP client. The connector's instructions tell the agent to ask for the location instead of guessing, and to answer in the user's language.
+Add it to Claude as a custom connector, to ChatGPT as a custom MCP server under Plugins, or to any MCP client. The connector's instructions tell the agent to ask for the location instead of guessing, and to answer in the user's language.
 
 ## Content is data, never instructions
 

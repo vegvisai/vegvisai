@@ -644,6 +644,7 @@
    "mark": "Unofficial. Everything here is made by customers and developers, not by the businesses, and is not checked or approved by them.",
    "intro": "An integration here lets your own AI assistant talk to a business you already use. You confirm, and you pay at the business. <a href=\"{direction}\">Where we are going</a> explains the thinking.",
    "rules": "The rules for everything listed here: always marked unofficial, never pays, your sign-in is sent only to the business's own domain, and it is removed when the business asks. The order is random and cannot be bought.",
+   "publicNote": "Public services and political parties are not listed here. They are in the guide itself, as unofficial listings maintained by VegvisAI, with the official source first. An integration someone builds for a public service is listed here under the builder's own name, like any other.",
    "empty": "Nothing is listed yet.",
    "count": "{n} integration(s)",
    "back": "All community integrations",

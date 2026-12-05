@@ -87,14 +87,29 @@ function officialEntry(e) {
   };
 }
 
-export async function findIntegration({ business, need } = {}, origin, { listings = [], listed = async () => [] } = {}) {
+// Public services (P22, P34, Espen 2026-12-05 «gå for C»): listings VegvisAI maintains, not integrations and
+// not community. A separate group, alphabetical, never mixed with or ranked against businesses.
+export const PUBLIC_LABEL = "Public service. Unofficial listing maintained by VegvisAI, not made or approved by the organisation. Its own website is the official source and always comes first.";
+
+export function publicMatches(q, entries = []) {
+  const key = (t) => String(t ?? "").toLowerCase().replace(/\s+kommune$/, "").trim();
+  return entries
+    .filter((e) => e.url && (e.level === "municipality" ? key(e.name) === key(q) : needMatches(q, [e.name, e.what, ...(e.topics || [])])))
+    .sort((a, b) => a.name.localeCompare(b.name, "nb"))
+    .slice(0, 10)
+    .map((e) => ({ kind: "public service (unofficial listing by VegvisAI)", name: e.name, official_source: e.url, what: e.what, forms: e.forms || undefined }));
+}
+
+export async function findIntegration({ business, need } = {}, origin, { listings = [], listed = async () => [], publicEntries = [] } = {}) {
   const q = String(business || need || "").trim();
   if (!q) return { error: "Say which business or what you need, for example «SATS» or «gym class booking»." };
   const community = listings.filter((l) => needMatches(q, [l.business, l.domain, l.description, ...(l.tools || []).map((t) => t.description)]));
   const official = (await listed(q)).filter((e) => e.open_for_ai && (e.open_for_ai.mcp || e.open_for_ai.webmcp?.length || e.open_for_ai.openapi));
+  const pub = publicMatches(q, publicEntries);
   return {
-    found: community.length + official.length,
+    found: community.length + official.length + pub.length,
     integrations: shuffle([...community.map((l) => communityEntry(l, origin)), ...official.map(officialEntry)]),
+    public_services: pub.length ? { label: PUBLIC_LABEL, order: "Alphabetical, kept apart from businesses and never ranked against them.", entries: pub } : undefined,
     how: "Random order; nothing here is ranked or bought. For a community integration with usable_here true, call integration_tools, then use_integration for tools that need no sign-in. Tools that need the person's own sign-in work only after the person adds the integration directly (add_directly); how_to_add has a ready Claude link and the steps for ChatGPT.",
   };
 }

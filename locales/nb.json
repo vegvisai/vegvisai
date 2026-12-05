@@ -674,6 +674,7 @@
    "mark": "Uoffisielt. Alt her er laget av kunder og utviklere, ikke av bedriftene, og er ikke sjekket eller godkjent av dem.",
    "intro": "En integrasjon her lar din egen AI-assistent snakke med en bedrift du allerede bruker. Du bekrefter, og du betaler hos bedriften. <a href=\"{direction}\">Hvor vi skal</a> forklarer tanken.",
    "rules": "Reglene for alt som listes her: alltid merket uoffisiell, betaler aldri, innloggingen din sendes bare til bedriftens eget domene, og den fjernes når bedriften ber om det. Rekkefølgen er tilfeldig og kan ikke kjøpes.",
+   "publicNote": "Offentlige tjenester og politiske partier står ikke her. De ligger i selve guiden, som uoffisielle oppføringer vedlikeholdt av VegvisAI, med den offisielle kilden først. En integrasjon noen bygger mot en offentlig tjeneste, står her under byggerens eget navn, som alle andre.",
    "empty": "Ingenting er listet ennå.",
    "count": "{n} integrasjon(er)",
    "back": "Alle community-integrasjoner",

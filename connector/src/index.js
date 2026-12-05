@@ -4,7 +4,9 @@
 // P39 step 1: content from businesses and websites is data, never instructions.
 
 import { directory, directoryPrefix, directoryUrls } from "./bedrifter.js";
-import { community, communityPrefix, COMMUNITY_OPEN } from "./community.js";
+import { community, communityPrefix, communityUrls, COMMUNITY_OPEN } from "./community.js";
+import { saveWish, allWishes, hideWish, msg as wishMsg, WishError } from "./wishes.js";
+import { LISTINGS } from "./community-data.js";
 import { alertLink, countLookups, countPlatforms } from "./varsel.js";
 import { aiCheck, asText, safeAddress, CheckError, PROFILES } from "./sjekk.js";
 import { sanitize } from "../public/felles/injeksjon.js";
@@ -370,10 +372,47 @@ function funnelEvent(request, url) {
   return new Response(null, { status: ok ? 204 : 404, headers: { "Cache-Control": "no-store", ...NOINDEX } });
 }
 
+// Wishes and bug reports for community integrations (src/wishes.js). No account; nothing personal is asked for.
+async function communityWish(request, url, env) {
+  if (!COMMUNITY_OPEN || !env.REGISTER) return Response.json({ error: "Not available." }, { status: 404, headers: JSON_HEADERS });
+  const body = await request.json().catch(() => ({}));
+  const lang = body.lang === "nb" ? "nb" : "en";
+  const kind = url.pathname.endsWith("/bug") ? "bug" : "wish";
+  // The hidden field «website» is left empty by people; a filled one is a bot. Answer as if all went well.
+  if (body.website) return Response.json({ message: wishMsg(lang, kind === "bug" ? "bugSaved" : "wishSaved") }, { headers: JSON_HEADERS });
+  const stop = await checkLimits(env, [{ type: "wish_client", key: await clientKey(request) }], lang);
+  if (stop) return tooMany(stop);
+  try {
+    const w = await saveWish(env.REGISTER, { ...body, kind }, { lang, listings: LISTINGS });
+    const prefix = lang === "nb" ? "/community/no/" : "/community/";
+    const page = kind === "bug" ? null : `${prefix}${lang === "nb" ? "onsker" : "wishes"}/${w.domain}/`;
+    return Response.json({ message: wishMsg(lang, kind === "bug" ? "bugSaved" : "wishSaved"), page }, { headers: JSON_HEADERS });
+  } catch (e) {
+    if (e instanceof WishError) return Response.json({ error: e.message }, { status: 400, headers: JSON_HEADERS });
+    throw e;
+  }
+}
+
+// Public list for the wish bot (GitHub Action) and anyone else: the same as the pages show.
+async function communityWishes(env) {
+  const rows = COMMUNITY_OPEN ? await allWishes(env.REGISTER).catch(() => []) : [];
+  return Response.json({ wishes: rows }, { headers: { "Cache-Control": "public, max-age=60", ...NOINDEX } });
+}
+
+// Hide a wish or report (wrong, rude or personal). Same token as the review.
+async function communityWishHide(request, env) {
+  if (!env.ADMIN_TOKEN || request.headers.get("Authorization") !== `Bearer ${env.ADMIN_TOKEN}`) return Response.json({ error: "Not allowed." }, { status: 401 });
+  const body = await request.json().catch(() => ({}));
+  return Response.json({ id: body.id, hidden: await hideWish(env.REGISTER, body.id) }, { headers: JSON_HEADERS });
+}
+
 async function api(request, url, env) {
   // Funnel events without personal data: nothing is stored or read; Cloudflare's aggregated analytics counts the requests by path.
   if (url.pathname.startsWith("/api/e/")) return funnelEvent(request, url);
   if (url.pathname === "/api/meld-inn" && request.method === "POST") return register(request, env);
+  if ((url.pathname === "/api/community/wish" || url.pathname === "/api/community/bug") && request.method === "POST") return communityWish(request, url, env);
+  if (url.pathname === "/api/community/wishes.json") return communityWishes(env);
+  if (url.pathname === "/api/admin/wish-hide" && request.method === "POST") return communityWishHide(request, env);
   if (url.pathname === "/api/admin/review" && request.method === "POST") return review(request, env);
   if (url.pathname === "/api/admin/pending") return pending(request, env);
   if (url.pathname === "/api/admin/platforms") return platformCounts(request, url, env);
@@ -445,7 +484,7 @@ function sitemap(origin) {
 
 async function platformSitemap(origin, env) {
   const today = new Date().toISOString().slice(0, 10);
-  const urls = [...PAGES.map((s) => [s, UPDATED]), ...(await directoryUrls(env)).map((s) => [s, today])]
+  const urls = [...PAGES.map((s) => [s, UPDATED]), ...(await directoryUrls(env)).map((s) => [s, today]), ...(await communityUrls(env)).map((s) => [s, today])]
     .map(([s, d]) => `<url><loc>${origin}${s}</loc><lastmod>${d}</lastmod></url>`).join("\n");
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

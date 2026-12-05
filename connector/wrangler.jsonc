@@ -14,7 +14,8 @@
     { "name": "GRENSE_SJEKK_KLIENT", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } },
     { "name": "GRENSE_SJEKK_MAL", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } },
     { "name": "GRENSE_OPPSLAG_KLIENT", "namespace_id": "1003", "simple": { "limit": 30, "period": 60 } },
-    { "name": "GRENSE_INNMELDING", "namespace_id": "1004", "simple": { "limit": 3, "period": 60 } }
+    { "name": "GRENSE_INNMELDING", "namespace_id": "1004", "simple": { "limit": 3, "period": 60 } },
+    { "name": "GRENSE_ONSKE", "namespace_id": "1005", "simple": { "limit": 3, "period": 60 } }
   ],
   // The register (P46): businesses and the public changelog. Schema in migrations/.
   "d1_databases": [

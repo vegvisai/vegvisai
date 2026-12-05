@@ -21,7 +21,7 @@ const listing = (over = {}) => ({
   never_pays: true, checks: { passed: [33, 33], date: "2026-11-28" }, download: null, told_business: null, ...over,
 });
 const get = async (path, data) => community(new Request(ORIGIN + path), new URL(ORIGIN + path), { ASSETS }, data);
-const data = (ls = [listing()], removed = []) => ({ listings: ls, removed });
+const data = (ls = [listing()], removed = [], wishes = []) => ({ listings: ls, removed, wishes });
 
 test("the community paths are recognised, Norwegian under /community/no/", () => {
   assert.equal(communityPrefix("/community/"), "/community/");
@@ -30,14 +30,14 @@ test("the community paths are recognised, Norwegian under /community/no/", () =>
   assert.equal(communityPrefix("/businesses/"), null);
 });
 
-test("every community page carries the mark and is kept out of search engines", async () => {
+test("every community page carries the mark and may be indexed by search engines", async () => {
   for (const path of ["/community/", "/community/bakeri.example.no/", "/community/bakeri.example.no/eksempel-bakeri-community/", "/community/no/", "/community/no/bakeri.example.no/eksempel-bakeri-community/"]) {
     const res = await get(path, data());
     assert.equal(res.status, 200, path);
-    assert.match(res.headers.get("X-Robots-Tag"), /noindex/);
+    assert.equal(res.headers.get("X-Robots-Tag"), null, path);
     const html = await res.text();
     assert.match(html, /class="community-mark"/, path);
-    assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+    assert.doesNotMatch(html, /name="robots"/, path);
     assert.doesNotMatch(html, /\{\w+\}|<!--ENTRIES-->|id="tekster"/, path);
   }
 });

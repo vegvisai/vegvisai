@@ -20,6 +20,9 @@ export const LIMITS = {
   lookup_client: {
     binding: "GRENSE_OPPSLAG_KLIENT",
   },
+  wish_client: {
+    binding: "GRENSE_ONSKE",
+  },
 };
 
 export const RETRY_SECONDS = 60;

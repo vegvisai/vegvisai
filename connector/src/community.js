@@ -2,15 +2,21 @@
 // from the official index under /community/ (Espen 2026-11-26: same domain, clear separation).
 // /community/ lists the businesses, /community/<domain>/ one business, /community/<domain>/<name>/
 // one integration; /community/no/… is the same in Norwegian. The data is built from the listing
-// files that builders add by pull request (community/). Every page carries the mark, and
-// no page is indexed by search engines until the community part is opened.
+// files that builders add by pull request (community/). Every page carries the mark.
+// /community/wishes/ (/community/no/onsker/) lists the businesses customers wish integrations for
+// (src/wishes.js). Search engines may index the pages (Espen 2026-12-05), except wish pages with
+// fewer than two wishes and pages that are not found.
 import { LISTINGS, REMOVED, OPEN } from "./community-data.js";
+import { allWishes, wishGroups, INDEX_FROM } from "./wishes.js";
 
 // False until launch.json says community_open: the Worker then answers 404 on /community/.
 export const COMMUNITY_OPEN = OPEN;
 
 const PREFIXES = { "/community/no/": "nb", "/community/": "en" };
-const HEADERS = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "X-Robots-Tag": "noindex, nofollow" };
+const HEADERS = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" };
+const NOINDEX = { ...HEADERS, "X-Robots-Tag": "noindex" };
+const WISHES = { "/community/": "wishes", "/community/no/": "onsker" };
+const LANG = { "/community/": "en", "/community/no/": "nb" };
 const REMOVE_TO = "contact@vegvis.ai";
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -46,6 +52,71 @@ function frontHtml(t, prefix, listings, removed) {
     ? `<h2>${esc(t.removedH2)}</h2><ul>${removed.map((r) => `<li>${fill(t.removedLine, r)}${r.repository ? ` <span class="mut">${esc(r.repository)}</span>` : ""}</li>`).join("")}</ul>`
     : "";
   return list + gone;
+}
+
+// The form for a wish (on the front page and a wish page) or a bug report (on an integration's page).
+// The script posts to /api/community/<kind>; the answer text comes from the server in the page's language.
+function form(t, prefix, kind, { domain = "", listing = "" } = {}) {
+  const id = `${kind}-form`;
+  const url = kind === "wish"
+    ? `<label for="wish-url">${esc(t.wishUrl)}</label>
+<input id="wish-url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" required placeholder="${esc(t.wishUrlPlaceholder)}" value="${esc(domain)}">`
+    : `<input type="hidden" name="listing" value="${esc(listing)}">`;
+  return `<form id="${id}" class="community-form" data-kind="${kind}" data-lang="${LANG[prefix]}">
+${url}
+<label for="${kind}-text">${esc(kind === "wish" ? t.wishText : t.bugText)}</label>
+<textarea id="${kind}-text" name="text" rows="3" minlength="10" maxlength="600" required${kind === "wish" ? ` placeholder="${esc(t.wishTextPlaceholder)}"` : ""}></textarea>
+<input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<p class="mut">${esc(t.wishPublic)}</p>
+<p><button class="btn btn-blue" type="submit">${esc(kind === "wish" ? t.wishSend : t.bugSend)}</button></p>
+<p class="community-result" role="status"></p>
+</form>`;
+}
+
+function formScript(t) {
+  const T = JSON.stringify({ sending: t.sending, failed: t.failed, see: t.see }).replace(/</g, "\\u003c");
+  return `<script>(()=>{const T=${T};document.querySelectorAll("form.community-form").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();const out=f.querySelector(".community-result"),b=f.querySelector("button");b.disabled=true;out.textContent=T.sending;try{const r=await fetch("/api/community/"+f.dataset.kind,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...Object.fromEntries(new FormData(f)),lang:f.dataset.lang})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||T.failed);out.textContent=j.message;if(j.page){const a=document.createElement("a");a.href=j.page;a.textContent=T.see;out.append(" ",a)}f.querySelector("textarea").value=""}catch(err){out.textContent=err.message||T.failed}b.disabled=false}))})();</script>`;
+}
+
+function wishSection(t, prefix, groups, link = true) {
+  return `<h2 id="wish">${esc(t.wishH2)}</h2>
+<p>${esc(t.wishIntro)}</p>
+${form(t, prefix, "wish")}
+${link ? `<p><a href="${prefix}${WISHES[prefix]}/">${esc(t.wishListLink)}</a>${groups.length ? ` <span class="mut">(${groups.length})</span>` : ""}</p>` : ""}`;
+}
+
+const issuesUrl = (label, term) => `https://github.com/vegvisai/vegvisai/issues?q=${encodeURIComponent(`is:issue label:${label} "${term}"`)}`;
+
+function wishListHtml(t, prefix, groups) {
+  const list = groups.length
+    ? `<ul class="posts">${groups.map(([domain, ws]) => `<li><a href="${prefix}${WISHES[prefix]}/${esc(domain)}/"><strong>${esc(domain)}</strong></a> <span class="mut">${fill(t.wishCount, { n: ws.length })}</span></li>`).join("")}</ul>`
+    : `<p>${esc(t.wishListEmpty)}</p>`;
+  return `<p><a href="${prefix}">← ${esc(t.back)}</a></p>
+<p class="community-mark"><strong>${esc(t.mark)}</strong></p>
+<h1>${esc(t.wishListH1)}</h1>
+<p>${esc(t.wishListIntro)}</p>
+${list}
+<p>${t.wishBuilders}</p>
+${wishSection(t, prefix, groups, false)}`;
+}
+
+function wishPageHtml(t, prefix, domain, ws, listings) {
+  const v = { domain };
+  const listed = listings.length
+    ? `<p>${esc(t.wishPageListed)}</p><ul>${listings.map((l) => `<li><a href="${prefix}${esc(l.domain)}/${esc(l.name)}/">${fill(t.mcpH1, { business: l.business, builder: l.builder.name })}</a></li>`).join("")}</ul>`
+    : "";
+  const items = [...ws].reverse().map((w) => `<li><span class="mut">${esc(w.created_at.slice(0, 10))}</span><br>${esc(w.text).replace(/\n/g, "<br>")}</li>`).join("");
+  return `<p><a href="${prefix}${WISHES[prefix]}/">← ${esc(t.wishListLink)}</a></p>
+<p class="community-mark"><strong>${esc(t.mark)}</strong></p>
+<h1>${fill(t.wishPageH1, v)}</h1>
+<p>${fill(t.wishPageIntro, v)} <span class="mut">${fill(t.wishCount, { n: ws.length })}</span></p>
+${listed}
+<ul class="posts">${items}</ul>
+<p><a href="${esc(issuesUrl("mcp-request", domain))}" rel="noopener">${esc(t.wishFollow)}</a></p>
+<p>${t.wishBuilders}</p>
+<h2>${fill(t.wishAnother, v)}</h2>
+${form(t, prefix, "wish", { domain })}
+<div class="note"><p>${fill(t.wishForBusiness, v)}</p></div>`;
 }
 
 function forBusiness(t, l) {
@@ -110,10 +181,14 @@ ${l.hosted ? "" : `<h3>${esc(t.phone)}</h3>\n<p>${esc(t.phoneNotYet)}</p>`}
 <p>${l.told_business ? fill(t.told, { ...v, date: l.told_business }) : fill(t.notTold, v)}</p>
 <h2>${esc(t.usage)}</h2>
 <p>${esc(t.usageNotYet)}</p>
+<h2 id="report">${esc(t.bugH2)}</h2>
+<p>${esc(t.bugIntro)} <a href="${esc(issuesUrl("community-bug", l.domain + "/" + l.name))}" rel="noopener">${esc(t.wishFollow)}</a></p>
+${form(t, prefix, "bug", { listing: `${l.domain}/${l.name}` })}
 ${forBusiness(t, l)}`;
 }
 
 // Renders a community page from the built frame in public/community/ (texts from locales/).
+// data.wishes may be given in tests; otherwise the wishes are read from the register.
 export async function community(request, url, env, data = { listings: LISTINGS, removed: REMOVED }) {
   const prefix = communityPrefix(url.pathname);
   if (!url.pathname.endsWith("/")) return Response.redirect(url.origin + url.pathname + "/" + url.search, 301);
@@ -122,23 +197,50 @@ export async function community(request, url, env, data = { listings: LISTINGS, 
   let html = await frame.text();
   const m = /<script type="application\/json" id="tekster">([\s\S]*?)<\/script>/.exec(html);
   const t = JSON.parse(m[1]);
-  html = html.replace(m[0], "").replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, "")
-    .replace(/<meta name="robots"[^>]*>\n?/, "").replace("</head>", '<meta name="robots" content="noindex, nofollow">\n</head>');
+  html = html.replace(m[0], formScript(t)).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, "")
+    .replace(/<meta name="robots"[^>]*>\n?/, "");
+  const wishes = async () => wishGroups(data.wishes ?? (await allWishes(env?.REGISTER).catch(() => [])));
+  const noindex = (h) => h.replace("</head>", '<meta name="robots" content="noindex">\n</head>');
   const rest = url.pathname.slice(prefix.length).replace(/\/$/, "").toLowerCase();
-  if (!rest) return new Response(html.replace("<!--ENTRIES-->", frontHtml(t, prefix, data.listings, data.removed)), { headers: HEADERS });
-
   const block = /<!--COMMUNITY-->[\s\S]*<!--\/COMMUNITY-->/;
-  const [domain, name, extra] = rest.split("/");
-  const ls = /^[a-z0-9.-]{1,253}$/.test(domain) ? data.listings.filter((l) => l.domain === domain) : [];
-  const one = name === undefined ? null : ls.find((l) => l.name === name);
-  if (!ls.length || extra !== undefined || (name !== undefined && !one)) {
-    return new Response(html.replace(block, `<p><a href="${prefix}">← ${esc(t.back)}</a></p>\n<p>${esc(t.notFound)}</p>`), { status: 404, headers: HEADERS });
-  }
-  const v = one ? { business: one.business, builder: one.builder.name, description: one.description } : { business: ls[0].business };
-  const title = fill(one ? t.mcpTitle : t.businessTitle, v), description = fill(one ? t.mcpDescription : t.businessDescription, v);
-  html = html.replace(block, () => (one ? mcpHtml(t, prefix, one) : businessHtml(t, prefix, ls)))
+  const page = (body, title, description) => html.replace(block, () => body)
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${description}">`)
     .replace(/<link rel="alternate"[^>]*>\n?/g, "");
-  return new Response(html, { headers: HEADERS });
+  const notFound = () => new Response(noindex(html.replace(block, `<p><a href="${prefix}">← ${esc(t.back)}</a></p>\n<p>${esc(t.notFound)}</p>`)), { status: 404, headers: NOINDEX });
+
+  if (!rest) {
+    const groups = await wishes();
+    return new Response(html.replace("<!--ENTRIES-->", frontHtml(t, prefix, data.listings, data.removed) + wishSection(t, prefix, groups)), { headers: HEADERS });
+  }
+
+  const [domain, name, extra] = rest.split("/");
+  if (domain === WISHES[prefix]) {
+    const groups = await wishes();
+    if (name === undefined) return new Response(page(wishListHtml(t, prefix, groups), esc(t.wishListTitle), esc(t.wishListDescription)), { headers: HEADERS });
+    const g = extra === undefined && groups.find(([d]) => d === name);
+    if (!g) return notFound();
+    const body = page(wishPageHtml(t, prefix, name, g[1], data.listings.filter((l) => l.domain === name)), fill(t.wishPageTitle, { domain: name }), fill(t.wishPageDescription, { domain: name }));
+    return g[1].length >= INDEX_FROM ? new Response(body, { headers: HEADERS }) : new Response(noindex(body), { headers: NOINDEX });
+  }
+
+  const ls = /^[a-z0-9.-]{1,253}$/.test(domain) ? data.listings.filter((l) => l.domain === domain) : [];
+  const one = name === undefined ? null : ls.find((l) => l.name === name);
+  if (!ls.length || extra !== undefined || (name !== undefined && !one)) return notFound();
+  const v = one ? { business: one.business, builder: one.builder.name, description: one.description } : { business: ls[0].business };
+  return new Response(page(one ? mcpHtml(t, prefix, one) : businessHtml(t, prefix, ls), fill(one ? t.mcpTitle : t.businessTitle, v), fill(one ? t.mcpDescription : t.businessDescription, v)), { headers: HEADERS });
+}
+
+// Paths for the sitemap: the front pages, every business and integration, and the wish pages that may be indexed.
+export async function communityUrls(env, data = { listings: LISTINGS }) {
+  if (!OPEN) return [];
+  const groups = wishGroups(data.wishes ?? (await allWishes(env?.REGISTER).catch(() => [])));
+  const out = [];
+  for (const prefix of Object.keys(PREFIXES)) {
+    out.push(prefix, `${prefix}${WISHES[prefix]}/`);
+    for (const d of new Set(data.listings.map((l) => l.domain))) out.push(`${prefix}${d}/`);
+    for (const l of data.listings) out.push(`${prefix}${l.domain}/${l.name}/`);
+    for (const [d, ws] of groups) if (ws.length >= INDEX_FROM) out.push(`${prefix}${WISHES[prefix]}/${d}/`);
+  }
+  return out;
 }

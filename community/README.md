@@ -31,3 +31,7 @@ A listing that pays or does not say `never_pays`; a host that is not on the busi
 ## Pages (`../connector/src/community.js`)
 
 `/community/` (English) and `/community/no/` (Norwegian): the front page with the mark, the rules, the businesses in random order and the removed ones. `/community/<domain>/`: one business. `/community/<domain>/<name>/`: one integration, with the label, the builder and code, what it can do, that it never pays, how to use it (for a hosted integration: «Add to Claude», step by step guides written by VegvisAI and what happens to the sign-in), what was checked, whether the business was told, and the box «Are you <business>?» with a link to the builder and removal by e-mail. Texts in `../locales/` under `pages.community`.
+
+## Wishes and fault reports (`../connector/src/wishes.js`)
+
+Anyone can wish for an integration with a business on `/community/` or report a fault on an integration's page, without a GitHub account. Wishes are listed at `/community/wishes/` (`/community/no/onsker/`), alphabetically with the count shown, never ordered by count; a wish page is indexed by search engines from two wishes. No name, e-mail, phone number, link or AI instruction is accepted, and at most 100 a day are taken. The workflow `.github/workflows/community-wishes.yml` copies them every hour to issues in this repository (labels `mcp-request` and `community-bug`) with `tools/bots/wish-bot.mjs` and the repository's own token. Builders: pick a wish, build it, and say so in the issue.

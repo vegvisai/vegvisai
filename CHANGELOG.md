@@ -4,6 +4,7 @@ What changed in VegvisAI, newest first. The same list is on the website: [vegvis
 
 ## Unreleased
 
+- Community wishes and fault reports (5 December 2026): anyone can wish for an integration with a business or report a fault in a listed one on vegvis.ai, without a GitHub account. Wishes are listed alphabetically at `/community/wishes/` and copied hourly to issues here (labels `mcp-request`, `community-bug`) by `tools/bots/wish-bot.mjs` with the repository's own token. No name, e-mail or phone number is accepted. Community pages may be indexed by search engines; a wish page from two wishes.
 - Front page: community section and «Community» in the menu; «never for sale» reads ranking, placement and access. Blog post «When customers build what businesses have not had time to» (4 December 2026).
 - Community open (4 December 2026): `/community/` and `/community/no/` list unofficial integrations, kept apart from the official index; the first is for morgenlevering.no (Espen Brathaug, `GiXer77/community-mcps`), hosted at `community.vegvis.ai` and as a `.mcpb`. Listing by pull request: `community/` (rules, build) and `community/kit/` (the kit for builders).
 - `PLEDGE.md` rewritten (4 December 2026): seven short principles; points 2 and 3 never get weaker. `/ownership/` follows it in the first person. Privacy page: hosted community integrations.

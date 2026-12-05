@@ -1,0 +1,26 @@
+# Wishes and bug reports for community integrations, sent on vegvis.ai without a GitHub account,
+# are copied to issues here once an hour (labels mcp-request and community-bug). The repository's
+# own token is used; no GitHub key is kept on vegvis.ai.
+name: Community wishes
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: community-wishes
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PLATFORM: ${{ vars.VEGVIS_PLATFORM || 'https://vegvis.ai' }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/bots/wish-bot.mjs

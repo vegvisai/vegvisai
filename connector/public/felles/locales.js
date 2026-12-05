@@ -189,7 +189,8 @@ export const LOCALES = {
    "check_client": "You have run many checks in a short time. Wait one minute and try again.",
    "check_target": "This website has been checked many times in the last minute. Wait one minute and try again.",
    "register_client": "Many registrations in a short time. Wait one minute and try again.",
-   "lookup_client": "Many lookups in a short time. Wait one minute and try again."
+   "lookup_client": "Many lookups in a short time. Wait one minute and try again.",
+   "wish_client": "Many wishes in a short time. Wait a minute and try again."
   },
   "injection": {
    "ignore-instructions": "asks the AI to disregard previous instructions",
@@ -535,7 +536,8 @@ export const LOCALES = {
    "check_client": "Du har kjørt mange sjekker på kort tid. Vent ett minutt og prøv igjen.",
    "check_target": "Dette nettstedet er sjekket mange ganger det siste minuttet. Vent ett minutt og prøv igjen.",
    "register_client": "Mange påmeldinger på kort tid. Vent ett minutt og prøv igjen.",
-   "lookup_client": "Mange oppslag på kort tid. Vent ett minutt og prøv igjen."
+   "lookup_client": "Mange oppslag på kort tid. Vent ett minutt og prøv igjen.",
+   "wish_client": "Mange ønsker på kort tid. Vent ett minutt og prøv igjen."
   },
   "injection": {
    "ignore-instructions": "ber AI-en se bort fra tidligere instrukser",

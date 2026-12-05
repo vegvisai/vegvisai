@@ -1,8 +1,8 @@
 {
   "name": "ai.vegvis/vegvisai",
   "title": "VegvisAI guide",
-  "version": "1.6.4",
-  "description": "Open guide to businesses in any country, Norwegian public services and parties, and AI integrations for businesses (official and community, always labelled). Never ranks; nothing can be bought.",
+  "version": "1.6.5",
+  "description": "Get things done with businesses through AI: find the business and the integration to order, book or check availability (official and community, always labelled). Also Norwegian public services and parties. Never ranks; nothing can be bought.",
   "websiteUrl": "https://vegvis.ai/",
   "remotes": [
     {

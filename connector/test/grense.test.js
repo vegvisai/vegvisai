@@ -99,6 +99,20 @@ test("MCP tools without network access do not count against the limits", async (
   assert.match(j.result.content[0].text, /FICTIONAL/);
 });
 
+test("the connector leads with its core: doing things with businesses goes through find_integration", async () => {
+  const post = async (body) => (await worker.fetch(request("/mcp", undefined, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }), makeEnv())).json();
+  const init = await post({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "1" } } });
+  const first = init.result.instructions.split(". ").slice(0, 2).join(". ");
+  assert.match(first, /get things done with businesses/);
+  assert.match(first, /call find_integration first/);
+  const { result } = await post({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+  const fi = result.tools.find((t) => t.name === "find_integration");
+  assert.match(fi.title, /Order, book/);
+  for (const w of ["order", "groceries", "book", "availability"]) assert.ok(fi.description.slice(0, 250).includes(w), w);
+  const fb = result.tools.find((t) => t.name === "find_business");
+  assert.ok(!/FICTIONAL/.test(fb.description) && /fictional/.test(fb.description));
+});
+
 test("tools/list exposes the English tool names", async () => {
   const body = JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const j = await (await worker.fetch(request("/mcp", undefined, { method: "POST", headers: { "Content-Type": "application/json" }, body }), makeEnv())).json();

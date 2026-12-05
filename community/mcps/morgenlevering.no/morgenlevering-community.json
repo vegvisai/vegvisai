@@ -4,32 +4,32 @@
  "country": "NO",
  "org_number": "920333478",
  "name": "morgenlevering-community",
- "version": "0.3.3",
- "description": "Delivery regions, products and your own orders at Morgenlevering. Can put together an order and make a link to the shop's payment page after you have said yes. You pay there yourself.",
+ "version": "0.3.4",
+ "description": "Breakfast and gifts from Morgenlevering, delivered to the door early in the morning (not a grocery store): delivery regions, products and your own orders. Can put together an order and make a link to the shop's payment page after you have said yes. You pay there yourself.",
  "builder": {
   "name": "Espen Brathaug",
   "github": "GiXer77"
  },
  "repository": "https://github.com/GiXer77/community-mcps",
  "path": "morgenlevering",
- "commit": "f674bce9277187e1de157fc91468b2f965e2701f",
+ "commit": "87cd7d62278a08b09bfbe28f898cab4cc3102856",
  "files": {
-  "tools.mjs": "44c016b2a78ec6f7d4db4def1d6cc5db7e3e48a32470172a0c67eb89cab615fa",
+  "tools.mjs": "fddb53fda170d7ac8be297dabb0df160f6bb60b3b09d59f1d9933a22a118d4a5",
   "runtime.mjs": "8d79c44b8580ce6bef4372313858c12fce0b57653134fda9d979c8046df852f6",
   "server.mjs": "6429d3571d4444e1c6983a1a4f84ca66b5540032e8f4cdb7831a6b72f3cda1b7",
-  "mcp.config.json": "2d9cf4dd2cf73f73b7858088afc3da055a337f81fbb5ab97bc69ae9843f3736a"
+  "mcp.config.json": "d25f17d5a40ec99151d0e15d7d8793dcbcf0a6305d46ddbab36ad4b60505dffc"
  },
  "sign_in": true,
  "allowed_host": "api.morgenlevering.no",
  "tools": [
   {
    "name": "regions",
-   "description": "Delivery regions of Morgenlevering, with the region id the other tools need and the order deadline. No sign-in.",
+   "description": "Delivery regions of Morgenlevering (breakfast and gifts delivered early in the morning, not groceries), with the region id the other tools need and the order deadline. No sign-in.",
    "writes": false
   },
   {
    "name": "search_products",
-   "description": "Search the products of Morgenlevering in one region: name, price, producer and which dates it can be delivered. No sign-in. Give a link to the product; the customer orders and pays on morgenlevering.no.",
+   "description": "Morgenlevering delivers breakfast and gifts to the door early in the morning: bread, rolls, pastries, breakfast boxes, spreads, juice, coffee, flowers and gifts. It is not a grocery store: no milk, meat, vegetables, dairy or household goods. For everyday groceries, do not use this tool; use a grocery shop instead. Search the products of Morgenlevering in one region: name, price, producer and which dates it can be delivered. No sign-in. Give a link to the product; the customer orders and pays on morgenlevering.no.",
    "writes": false
   },
   {
@@ -82,11 +82,11 @@
    33,
    33
   ],
-  "date": "2026-12-04"
+  "date": "2026-12-05"
  },
  "download": {
-  "url": "https://github.com/GiXer77/community-mcps/releases/download/morgenlevering-community-0.3.3/morgenlevering-community-0.3.3.mcpb",
-  "sha256": "4a429f5aabdae36b637b6627d3584436b690d8404c28501715e3150a13deb4ff"
+  "url": "https://github.com/GiXer77/community-mcps/releases/download/morgenlevering-community-0.3.4/morgenlevering-community-0.3.4.mcpb",
+  "sha256": "44dbf63e437f4444589dc48c025d2b9ab4bf21fcbb605a5484445164309272c4"
  },
  "told_business": "2026-12-04",
  "hosted": {

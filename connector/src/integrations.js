@@ -37,8 +37,8 @@ export function howToAdd(name, url) {
     claude: {
       link: `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(name)}&connectorUrl=${encodeURIComponent(url)}`,
       steps: [
-        "Open the link on claude.ai (on a computer or in a phone browser). Claude shows the name and address filled in, with a warning that the connector was suggested by a link. Check that the address is the one above, then press Add.",
-        "Press Connect and sign in on the page that opens, if it asks. That page belongs to whoever runs the integration, not to VegvisAI.",
+        "Open the link in a web browser where you are signed in to claude.ai (on a computer or a phone), not inside the Claude desktop app: the desktop app only opens its list of connectors. Claude shows the name and address filled in, with a warning that the connector was suggested by a link. Check that the address is the one above, then press Add. In the desktop app instead: Settings, Connectors, add a custom connector, and paste the name and the address above.",
+        "Press Connect and sign in on the page that opens, if it asks. That page belongs to whoever runs the integration, not to VegvisAI. If a page says «Finish connecting» and you started this yourself, press its button to finish.",
         "Done. The connector follows the Claude account, so it also works in the Claude app on the phone.",
       ],
     },

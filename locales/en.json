@@ -700,7 +700,7 @@
    "guideBy": "Step by step guides written by VegvisAI.",
    "guideComputer": "On a computer (recommended)",
    "guideComputerSteps": [
-    "Press «Add to Claude» above. Claude opens a window with the name and address filled in, and a warning that the connection was suggested by an outside link. That is right, it comes from vegvis.ai. Press «Add».",
+    "Press «Add to Claude» above. Open it in a web browser where you are signed in to claude.ai, not inside the Claude desktop app, which only opens its list of connectors. Claude opens a window with the name and address filled in, and a warning that the connection was suggested by an outside link. That is right, it comes from vegvis.ai. Press «Add».",
     "Press «Connect». Claude opens a page from VegvisAI with a six character code. Leave that tab open. The code lasts 30 minutes.",
     "First time only: drag the link «Koble til VegvisAI» on that page up to the bookmarks bar. No bookmarks bar? Press Ctrl+Shift+B (Cmd+Shift+B on a Mac).",
     "Open {domain} in a new tab and sign in as usual.",
@@ -762,7 +762,7 @@
    "bugSend": "Send the report",
    "guideOpen": "Step by step (computer or phone)",
    "guideOpenSteps": [
-    "Press «Add to Claude» above. Claude opens a window with the name and address filled in, and a warning that the connector was suggested by an outside link. That is right, it comes from vegvis.ai. Press «Add».",
+    "Press «Add to Claude» above. Open it in a web browser where you are signed in to claude.ai, not inside the Claude desktop app, which only opens its list of connectors. Claude opens a window with the name and address filled in, and a warning that the connector was suggested by an outside link. That is right, it comes from vegvis.ai. Press «Add».",
     "Press «Connect». A page from VegvisAI opens. Press «Connect» there. No sign-in is needed.",
     "Go back to Claude. The connector is ready, also in the Claude app on your phone."
    ],
@@ -775,7 +775,7 @@
    "ownToolsNote": "Tool names as {business} lists them. The short descriptions are VegvisAI's.",
    "ownSignIn": "You sign in with {business} on its own page. Your AI app gets its key from {business} directly. VegvisAI is not part of the sign-in and sees nothing from it.",
    "ownPays": "{business} says payment is not part of the integration. You pay in {business}'s own shop.",
-   "ownUse": "Add it once in your AI app and sign in with {business}. Then it also works in the app on your phone.",
+   "ownUse": "Add it once in your AI app and sign in with {business}. Then it also works in the app on your phone. Open «Add to Claude» in a web browser where you are signed in to claude.ai, not inside the Claude desktop app, which only opens its list of connectors.",
    "ownInfo": "{business}'s own page about it",
    "ownChatgpt": "ChatGPT",
    "ownChatgptSteps": [

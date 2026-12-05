@@ -730,7 +730,7 @@
    "guideBy": "Steg for steg, skrevet av VegvisAI.",
    "guideComputer": "På PC (anbefalt)",
    "guideComputerSteps": [
-    "Trykk «Legg til i Claude» over. Claude åpner et vindu der navn og adresse er fylt ut, og en advarsel om at koblingen er foreslått av en ekstern lenke. Det stemmer, den kommer fra vegvis.ai. Trykk «Legg til».",
+    "Trykk «Legg til i Claude» over. Åpne den i en nettleser der du er logget inn på claude.ai, ikke inne i Claude-appen på PC-en, som bare åpner listen over koblinger. Claude åpner et vindu der navn og adresse er fylt ut, og en advarsel om at koblingen er foreslått av en ekstern lenke. Det stemmer, den kommer fra vegvis.ai. Trykk «Legg til».",
     "Trykk «Koble til». Claude åpner en side fra VegvisAI med en kode på seks tegn. La fanen stå åpen. Koden varer i 30 minutter.",
     "Bare første gang: dra lenken «Koble til VegvisAI» på den siden opp til bokmerkelinjen. Ser du ingen bokmerkelinje? Trykk Ctrl+Shift+B (Cmd+Shift+B på Mac).",
     "Åpne {domain} i en ny fane og logg inn som vanlig.",
@@ -792,7 +792,7 @@
    "bugSend": "Send meldingen",
    "guideOpen": "Steg for steg (PC eller telefon)",
    "guideOpenSteps": [
-    "Trykk «Legg til i Claude» over. Claude åpner et vindu der navn og adresse er fylt ut, og en advarsel om at koblingen er foreslått av en ekstern lenke. Det stemmer, den kommer fra vegvis.ai. Trykk «Legg til».",
+    "Trykk «Legg til i Claude» over. Åpne den i en nettleser der du er logget inn på claude.ai, ikke inne i Claude-appen på PC-en, som bare åpner listen over koblinger. Claude åpner et vindu der navn og adresse er fylt ut, og en advarsel om at koblingen er foreslått av en ekstern lenke. Det stemmer, den kommer fra vegvis.ai. Trykk «Legg til».",
     "Trykk «Koble til». En side fra VegvisAI åpnes. Trykk «Koble til» der. Du trenger ikke logge inn.",
     "Gå tilbake til Claude. Koblingen er klar, også i Claude-appen på telefonen."
    ],
@@ -805,7 +805,7 @@
    "ownToolsNote": "Navnene på verktøyene er slik {business} oppgir dem. De korte beskrivelsene er VegvisAI sine.",
    "ownSignIn": "Du logger inn hos {business} på deres egen side. AI-appen din får nøkkelen rett fra {business}. VegvisAI er ikke med i innloggingen og ser ingenting av den.",
    "ownPays": "{business} sier at betaling ikke er en del av integrasjonen. Du betaler i {business} sin egen nettbutikk.",
-   "ownUse": "Legg den til én gang i AI-appen din og logg inn hos {business}. Da virker den også i appen på telefonen.",
+   "ownUse": "Legg den til én gang i AI-appen din og logg inn hos {business}. Da virker den også i appen på telefonen. Åpne «Legg til i Claude» i en nettleser der du er logget inn på claude.ai, ikke inne i Claude-appen på PC-en, som bare åpner listen over koblinger.",
    "ownInfo": "{business} sin egen side om den",
    "ownChatgpt": "ChatGPT",
    "ownChatgptSteps": [

@@ -57,6 +57,11 @@ export function problems(l, where = {}) {
   return out;
 }
 
+// Earlier versions of the kit's runtime.mjs that listings may still be pinned to (unchanged copies only).
+export const KIT_RUNTIME_EARLIER = [
+  "8d79c44b8580ce6bef4372313858c12fce0b57653134fda9d979c8046df852f6", // until 2026-12-05 (before as: "text")
+];
+
 /** Reads the builder's repository at the pinned commit and compares it with the listing. */
 export async function fetched(l, kitRuntimeSha, get = fetch) {
   const out = [];
@@ -67,7 +72,7 @@ export async function fetched(l, kitRuntimeSha, get = fetch) {
     if (!res.ok) { out.push(`${f}: not found at the commit (${res.status}). Is the repository public?`); continue; }
     const sha = createHash("sha256").update(Buffer.from(await res.arrayBuffer())).digest("hex");
     if (sha !== l.files[f]) out.push(`${f}: the repository has ${sha.slice(0, 12)}, the listing says ${l.files[f].slice(0, 12)}.`);
-    if (f === "runtime.mjs" && kitRuntimeSha && sha !== kitRuntimeSha) out.push("runtime.mjs: not the kit's own, unchanged runtime.");
+    if (f === "runtime.mjs" && kitRuntimeSha && sha !== kitRuntimeSha && !KIT_RUNTIME_EARLIER.includes(sha)) out.push("runtime.mjs: not the kit's own, unchanged runtime.");
   }
   return out;
 }

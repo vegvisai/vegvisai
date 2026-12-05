@@ -138,3 +138,13 @@ test("a hosted integration gets «Add to Claude», the guides computer first, an
   assert.deepEqual(problems(listing({ hosted: { url: "https://evil.example/m/x/mcp" } })).length > 0, true);
   assert.equal(problems(listing({ hosted: { url } })).length, 0);
 });
+
+test("an integration without sign-in gets the short guide and the open privacy text", async () => {
+  const l = listing({ sign_in: false, hosted: { url: "https://community.vegvis.ai/m/eksempel-bakeri-community/mcp" } });
+  const res = await get("/community/no/bakeri.example.no/eksempel-bakeri-community/", data([l]));
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /Steg for steg \(PC eller telefon\)/);
+  assert.match(html, /Ingen innlogging\. Koblingen leser bare åpne sider/);
+  assert.doesNotMatch(html, /bokmerket/);
+});

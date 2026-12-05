@@ -788,7 +788,14 @@
    "bugH2": "Meld en feil",
    "bugIntro": "Virket noe ikke? Si fra til byggeren her. Du trenger ingen konto. Meldingen er offentlig på GitHub.",
    "bugText": "Hva skjedde?",
-   "bugSend": "Send meldingen"
+   "bugSend": "Send meldingen",
+   "guideOpen": "Steg for steg (PC eller telefon)",
+   "guideOpenSteps": [
+    "Trykk «Legg til i Claude» over. Claude åpner et vindu der navn og adresse er fylt ut, og en advarsel om at koblingen er foreslått av en ekstern lenke. Det stemmer, den kommer fra vegvis.ai. Trykk «Legg til».",
+    "Trykk «Koble til». En side fra VegvisAI åpnes. Trykk «Koble til» der. Du trenger ikke logge inn.",
+    "Gå tilbake til Claude. Koblingen er klar, også i Claude-appen på telefonen."
+   ],
+   "privacyOpen": "Ingen innlogging. Koblingen leser bare åpne sider på {host}. VegvisAI lagrer ikke det den leser. Vil du koble fra, fjerner du den i innstillingene i Claude."
   }
  },
  "countries": {

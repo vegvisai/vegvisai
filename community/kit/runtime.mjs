@@ -38,10 +38,11 @@ const WRITES = Array.isArray(config.writes) ? config.writes : [];
 
 /**
  * The only way to reach the network. path is appended to config.api_base.
- * GET returns the JSON. A write declared in config.writes returns { status, data },
+ * GET returns the JSON, or the page as text with { as: "text" } (for a public page whose data is
+ * embedded in the HTML). A write declared in config.writes returns { status, data },
  * and an error from it carries .status and .data (the business's JSON, for the tool only).
  */
-export async function api(path, { signedIn = false, method = "GET", body } = {}) {
+export async function api(path, { signedIn = false, method = "GET", body, as = "json" } = {}) {
   const write = method !== "GET";
   if (write && !WRITES.some((w) => w.method === method && w.path === path)) {
     throw new Error("Blocked: this write is not declared in mcp.config.json.");
@@ -50,7 +51,8 @@ export async function api(path, { signedIn = false, method = "GET", body } = {})
   if (url.protocol !== "https:" || url.hostname !== config.allowed_host) {
     throw new Error("Blocked: outgoing call outside the business's own domain.");
   }
-  const headers = { Accept: "application/json", "User-Agent": `vegvisai-community-mcp/${config.version}` };
+  // Says honestly what it is, so the business can recognise it and find the builder.
+  const headers = { Accept: as === "text" ? "text/html" : "application/json", "User-Agent": `vegvisai-community-mcp/${config.version} (${config.name}; +https://vegvis.ai/community/)` };
   if (write) headers["Content-Type"] = "application/json";
   if (signedIn) {
     if (!SIGN_IN) throw new Error("This MCP has no sign-in.");
@@ -65,7 +67,7 @@ export async function api(path, { signedIn = false, method = "GET", body } = {})
   }
   if (!write) {
     if (!res.ok) throw new Error(`${config.business} answered ${res.status} for ${path.split("?")[0]}.`);
-    return res.json();
+    return as === "text" ? res.text() : res.json();
   }
   const data = await res.json().catch(() => null);
   if (!res.ok) throw Object.assign(new Error(`${config.business} answered ${res.status} for ${path}.`), { status: res.status, data });

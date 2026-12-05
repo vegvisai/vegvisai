@@ -758,7 +758,14 @@
    "bugH2": "Report a fault",
    "bugIntro": "Did something not work? Tell the builder here. You need no account. The report is public on GitHub.",
    "bugText": "What happened?",
-   "bugSend": "Send the report"
+   "bugSend": "Send the report",
+   "guideOpen": "Step by step (computer or phone)",
+   "guideOpenSteps": [
+    "Press «Add to Claude» above. Claude opens a window with the name and address filled in, and a warning that the connector was suggested by an outside link. That is right, it comes from vegvis.ai. Press «Add».",
+    "Press «Connect». A page from VegvisAI opens. Press «Connect» there. No sign-in is needed.",
+    "Go back to Claude. The connector is ready, also in the Claude app on your phone."
+   ],
+   "privacyOpen": "No sign-in. The connector reads only public pages on {host}. VegvisAI does not store what it reads. To disconnect, remove it in Claude's settings."
   }
  },
  "countries": {

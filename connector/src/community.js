@@ -147,11 +147,11 @@ function hostedHtml(t, l, v) {
 <p><a class="btn btn-blue" href="${esc(claude)}" rel="noopener">${esc(t.addClaude)}</a> <a href="${esc(l.hosted.url)}" rel="noopener">${esc(t.otherAis)}</a></p>
 <p class="mut">${esc(t.testedIn)}</p>
 <p class="mut">${esc(t.guideBy)}</p>
-${steps(t.guideComputer, t.guideComputerSteps)}
+${l.sign_in ? `${steps(t.guideComputer, t.guideComputerSteps)}
 ${steps(t.guideAndroid, t.guideAndroidSteps)}
-${steps(t.guideIphone, t.guideIphoneSteps)}
+${steps(t.guideIphone, t.guideIphoneSteps)}` : steps(t.guideOpen, t.guideOpenSteps)}
 <h3>${esc(t.privacyH)}</h3>
-<p>${fill(t.privacy, v)}</p>`;
+<p>${fill(l.sign_in ? t.privacy : t.privacyOpen, v)}</p>`;
 }
 
 function mcpHtml(t, prefix, l) {

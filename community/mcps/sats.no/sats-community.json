@@ -1,0 +1,63 @@
+{
+ "business": "SATS",
+ "domain": "sats.no",
+ "country": "NO",
+ "org_number": "892625522",
+ "name": "sats-community",
+ "version": "0.2.0",
+ "description": "SATS centers and group class timetables with waiting lists, and a link straight to the class on sats.no where you book it yourself. Reads only the public booking page; no sign-in. Cannot book, cancel or pay.",
+ "builder": {
+  "name": "Espen Brathaug",
+  "github": "GiXer77"
+ },
+ "repository": "https://github.com/GiXer77/community-mcps",
+ "path": "sats",
+ "commit": "18932cba7c08ee3f1d42bf9f95758d6d082e3e98",
+ "files": {
+  "tools.mjs": "22b2ea16fe53e224d7f520c58cb8f2c9481cf69b3f87ddbb79d55a18ae124a37",
+  "runtime.mjs": "2ac86f007ff807f2aef60cd830b342d70c0c3e2fb6a975b41113381114eeae73",
+  "server.mjs": "6429d3571d4444e1c6983a1a4f84ca66b5540032e8f4cdb7831a6b72f3cda1b7",
+  "mcp.config.json": "4cdd0ebca4165517f809d524922f28a6c7b8153440968885a1f605cc4d92aac8"
+ },
+ "sign_in": false,
+ "allowed_host": "www.sats.no",
+ "tools": [
+  {
+   "name": "find_centers",
+   "description": "SATS centers (gyms) by name or area, with the center id the other tools need. No sign-in. Norway, Denmark, Finland and Sweden. Ullevål is spelled Ullevaal by SATS.",
+   "writes": false
+  },
+  {
+   "name": "find_classes",
+   "description": "Group classes at one or more SATS centers in the coming days (as far ahead as SATS shows publicly), with time, length, instructor and whether the class is full and how many are on the waiting list. No sign-in. Each class has a link to sats.no, where the member books it. SATS booking rules: book up to 7 days ahead (Premium 14); at most 6 bookings (Premium 14) and 3 a day; cancel at least 2 hours before; 3 missed classes in 30 days give a 14-day booking block (sats.no/legal/bookingregler).",
+   "writes": false
+  },
+  {
+   "name": "class_details",
+   "description": "One SATS group class: description, instructor, length, whether it is full, and the link to book it on sats.no. No sign-in.",
+   "writes": false
+  },
+  {
+   "name": "booking_link",
+   "description": "The link to book a SATS group class on sats.no yourself, with what to press. The AI never books; the booking and its confirmation happen at SATS. No sign-in.",
+   "writes": false
+  }
+ ],
+ "writes": [],
+ "never_pays": true,
+ "checks": {
+  "passed": [
+   26,
+   26
+  ],
+  "date": "2026-12-05"
+ },
+ "download": {
+  "url": "https://github.com/GiXer77/community-mcps/releases/download/sats-community-0.2.0/sats-community-0.2.0.mcpb",
+  "sha256": "b11ea4e691af878ed201e5e054b71a380324aa76a5d56acc492e0e8db3f9b661"
+ },
+ "told_business": null,
+ "hosted": {
+  "url": "https://community.vegvis.ai/m/sats-community/mcp"
+ }
+}

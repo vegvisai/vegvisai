@@ -46,7 +46,9 @@ check("api_base uses https on the allowed host", (() => { try { const u = new UR
 
 // 2. Static checks on the source.
 const runtime = readFileSync(join(DIR, "runtime.mjs"));
-check("runtime.mjs is the kit's own, unchanged", sha(runtime) === sha(readFileSync(join(KIT, "runtime.mjs"))), sha(runtime).slice(0, 12));
+// Earlier unchanged kit runtimes stay valid (the same list as KIT_RUNTIME_EARLIER in community/check.mjs).
+const EARLIER = ["8d79c44b8580ce6bef4372313858c12fce0b57653134fda9d979c8046df852f6"];
+check("runtime.mjs is the kit's own, unchanged", sha(runtime) === sha(readFileSync(join(KIT, "runtime.mjs"))) || EARLIER.includes(sha(runtime)), sha(runtime).slice(0, 12));
 const server = readFileSync(join(DIR, "server.mjs"), "utf8");
 check("server.mjs is the kit's entry point, unchanged", server === readFileSync(join(KIT, "template", "server.mjs"), "utf8"));
 const tools = readFileSync(join(DIR, "tools.mjs"), "utf8");
@@ -146,7 +148,8 @@ if (config.sign_in && (config.tests.signed_in || []).length) {
   check("The mark was sent for the signed-in tools", withMark.length >= config.tests.signed_in.length, `${withMark.length} calls with the mark`);
   check(`The mark went only in the ${header} header`, withMark.every((c) => !c.mark_in_url && !c.mark_in_body && c.mark_in_headers.join() === header));
 }
-check("Open tools did not send the mark", calls.length - withMark.length >= (config.tests.open || []).length, `${calls.length - withMark.length} calls without the mark`);
+// Without sign-in no call may carry the mark (cached answers can make fewer calls than tests).
+check("Open tools did not send the mark", config.sign_in ? calls.length - withMark.length >= (config.tests.open || []).length : withMark.length === 0, `${calls.length - withMark.length} calls without the mark`);
 check("No answer to the AI contains the mark", !lines.some((l) => l.includes(MARK)), `${lines.length} lines checked`);
 check("The MCP's log does not contain the mark", !stderr.includes(MARK), stderr ? `${stderr.split("\n").length} lines` : "empty");
 const found = [];

@@ -82,8 +82,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   const l = JSON.parse(await readFile(file, "utf8"));
   let bad = problems(l, { domain: basename(dirname(file)), name: basename(file, ".json") });
   if (!bad.length && process.argv.includes("--fetch")) {
-    const kit = new URL("kit/runtime.mjs", import.meta.url);
-    const kitSha = await readFile(kit).then((b) => createHash("sha256").update(b).digest("hex")).catch(() => null);
+    // The kit sits beside this file in the public repository (community/kit) and one level up here.
+    const sha = (rel) => readFile(new URL(rel, import.meta.url)).then((b) => createHash("sha256").update(b).digest("hex")).catch(() => null);
+    const kitSha = (await sha("./kit/runtime.mjs")) ?? (await sha("kit/runtime.mjs"));
+    if (!kitSha) { console.error("The kit's runtime.mjs was not found next to check.mjs."); process.exit(1); }
     bad = await fetched(l, kitSha);
   }
   if (bad.length) { console.error(`${file}: ${bad.length} problem(s)\n- ` + bad.join("\n- ")); process.exit(1); }

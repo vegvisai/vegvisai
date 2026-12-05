@@ -8,7 +8,7 @@ Unofficial integrations (MCPs) made by customers and developers for businesses t
 | `removed.json` | Businesses that asked to have their community MCPs removed: `{domain, business, builder, date, repository}`. A domain here is never built, and the front page names it as removed at the business's request, with the repository as text, not a link |
 | `check.mjs` | The rules for a listing. `--fetch` also reads the builder's repository at the commit and compares every file, and `runtime.mjs` with the kit's own |
 | `build.mjs` | Makes `../connector/src/community-data.js` for the pages. A listing with problems stops the build |
-| `workflow-community.yml` | The check for pull requests |
+| `../github/dotgithub/workflows/community.yml` | The check for pull requests (`.github/workflows/community.yml` in the public repository, active from 2026-12-05) |
 
 ## The opening switch
 

@@ -4,6 +4,10 @@ What changed in VegvisAI, newest first. The same list is on the website: [vegvis
 
 ## Unreleased
 
+- Pull requests that add or change a community listing are checked automatically (`.github/workflows/community.yml`, 5 December 2026). The check runs from the base branch, reads the pull request as data and compares it with the builder's repository at the pinned commit.
+
+## v1.6.0, 5 December 2026: community integrations through one connector, wishes without GitHub
+
 - Connector 1.6.0 (5 December 2026): `find_integration`, `integration_tools` and `use_integration` find official and community integrations for a business and call community tools that need no sign-in through the one connector (hosted `/m/<mcp>/public`, rate limited); tools that need the person's sign-in are never called through VegvisAI. Community: SATS (`GiXer77/community-mcps`, 0.2.0), public timetable and a link to book on sats.no, no sign-in. Kit: `api(path, { as: "text" })` for public pages with embedded data; the User-Agent names the MCP and links to vegvis.ai/community; listings pinned to the earlier runtime stay valid.
 - Community wishes and fault reports (5 December 2026): anyone can wish for an integration with a business or report a fault in a listed one on vegvis.ai, without a GitHub account. Wishes are listed alphabetically at `/community/wishes/` and copied hourly to issues here (labels `mcp-request`, `community-bug`) by `tools/bots/wish-bot.mjs` with the repository's own token. No name, e-mail or phone number is accepted. Community pages may be indexed by search engines; a wish page from two wishes.
 - Front page: community section and «Community» in the menu; «never for sale» reads ranking, placement and access. Blog post «When customers build what businesses have not had time to» (4 December 2026).

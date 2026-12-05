@@ -113,6 +113,16 @@ test("the connector leads with its core: doing things with businesses goes throu
   assert.ok(!/FICTIONAL/.test(fb.description) && /fictional/.test(fb.description));
 });
 
+test("older tools point to find_integration in their results, for clients with a cached tool list", async () => {
+  const call = async (name, args) => (await (await worker.fetch(request("/mcp", undefined, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name, arguments: args } }) }), makeEnv())).json()).result;
+  for (const [name, args] of [["find_business", { need: "kake" }], ["find_public_help", { topic: "skatt" }]]) {
+    const r = await call(name, args);
+    const last = r.content.at(-1).text;
+    assert.match(last, /^From VegvisAI: .*find_integration.*reconnect/, name);
+    assert.ok(!r.content[0].text.includes("From VegvisAI:"), "the hint is its own block, outside the data");
+  }
+});
+
 test("tools/list exposes the English tool names", async () => {
   const body = JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const j = await (await worker.fetch(request("/mcp", undefined, { method: "POST", headers: { "Content-Type": "application/json" }, body }), makeEnv())).json();

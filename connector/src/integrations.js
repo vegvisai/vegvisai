@@ -54,7 +54,27 @@ export function howToAdd(name, url) {
   };
 }
 
+// A business's own MCP on its own domain, listed by a customer (kind business_own, Espen 2026-12-05).
+const ownLabel = (l) => `${l.business}'s own integration on ${l.domain}. Listed on vegvis.ai/community by a customer (${l.listed_by?.name}) because ${l.business} has not registered it on VegvisAI.`;
+function ownEntry(l, origin) {
+  return {
+    integration: idOf(l),
+    kind: "the business's own (listed by a customer)",
+    label: ownLabel(l),
+    business: l.business,
+    domain: l.domain,
+    what: l.description,
+    tools: (l.tools || []).map((t) => t.name),
+    needs_sign_in: true,
+    usable_here: false,
+    add_directly: l.mcp_url,
+    how_to_add: howToAdd(l.business, l.mcp_url),
+    page: `${origin}/community/${l.domain}/${l.name}/`,
+  };
+}
+
 function communityEntry(l, origin) {
+  if (l.kind === "business_own") return ownEntry(l, origin);
   const h = hostedOf(l);
   return {
     integration: idOf(l),
@@ -103,7 +123,7 @@ export function publicMatches(q, entries = []) {
 export async function findIntegration({ business, need } = {}, origin, { listings = [], listed = async () => [], publicEntries = [] } = {}) {
   const q = String(business || need || "").trim();
   if (!q) return { error: "Say which business or what you need, for example «SATS» or «gym class booking»." };
-  const community = listings.filter((l) => needMatches(q, [l.business, l.domain, l.description, ...(l.tools || []).map((t) => t.description)]));
+  const community = listings.filter((l) => needMatches(q, [l.business, l.domain, l.description, ...(l.tools || []).map((t) => t.description), ...Object.values(l.uses || {}).flat()]));
   const official = (await listed(q)).filter((e) => e.open_for_ai && (e.open_for_ai.mcp || e.open_for_ai.webmcp?.length || e.open_for_ai.openapi));
   const pub = publicMatches(q, publicEntries);
   return {
@@ -128,6 +148,7 @@ async function call(url, init = {}) {
 export async function integrationTools({ integration } = {}, { listings = [] } = {}) {
   const hit = hostedFor(listings, integration);
   if (!hit) return { error: "Unknown integration. Use find_integration first; integration looks like «sats.no/sats-community»." };
+  if (hit.l.kind === "business_own") return { integration: idOf(hit.l), label: ownLabel(hit.l), tools_here: [], tools_after_adding_directly: (hit.l.tools || []).map((t) => ({ name: t.name, description: t.description })), add_directly: hit.l.mcp_url, how_to_add: howToAdd(hit.l.business, hit.l.mcp_url), note: `Every tool needs the person's own sign-in with ${hit.l.business}, so none can be used through VegvisAI.` };
   if (!hit.h) return { error: "This integration is not hosted by VegvisAI, so it cannot be used through this connector.", page: hit.l.repository };
   const r = await call(`${hit.h.origin}/m/${hit.h.name}/public`);
   if (!r.ok) return { error: "The integration did not answer. Try again in a while." };
@@ -144,6 +165,7 @@ export async function integrationTools({ integration } = {}, { listings = [] } =
 
 export async function useIntegration({ integration, tool, arguments: args } = {}, { listings = [] } = {}) {
   const hit = hostedFor(listings, integration);
+  if (hit?.l.kind === "business_own") return { error: `This is ${hit.l.business}'s own integration and needs the person's own sign-in with ${hit.l.business}. Add it directly.`, add_directly: hit.l.mcp_url, how_to_add: howToAdd(hit.l.business, hit.l.mcp_url) };
   if (!hit?.h) return { error: "Unknown integration, or not usable through this connector. Use find_integration first." };
   if (typeof tool !== "string" || !/^[a-z0-9_]{1,60}$/.test(tool)) return { error: "Give the tool name from integration_tools." };
   const r = await call(`${hit.h.origin}/m/${hit.h.name}/public`, { method: "POST", body: JSON.stringify({ tool, arguments: args && typeof args === "object" ? args : {} }) });

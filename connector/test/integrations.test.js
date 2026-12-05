@@ -75,3 +75,21 @@ test("public services come as their own group, labelled, alphabetical, never mix
   assert.deepEqual(town.public_services.entries.map((e) => e.official_source), ["https://bodo.kommune.no/"]);
   assert.equal((await findIntegration({ business: "SATS" }, "", { listings: [L()], publicEntries: entries })).public_services, undefined);
 });
+
+test("a business's own MCP is found with its own label and how_to_add, never called through VegvisAI", async () => {
+  const own = { kind: "business_own", business: "Oda", domain: "oda.com", name: "oda-mcp", description: "Groceries.", mcp_url: "https://oda.com/mcp", sign_in: true,
+    tools: [{ name: "get_cart", description: "Your cart.", writes: false }], listed_by: { name: "Kari" } };
+  const r = await findIntegration({ business: "Oda" }, "https://vegvis.ai", { listings: [own] });
+  const e = r.integrations[0];
+  assert.match(e.label, /^Oda's own integration on oda\.com\. Listed on vegvis\.ai\/community by a customer/);
+  assert.equal(e.usable_here, false);
+  assert.equal(new URL(e.how_to_add.claude.link).searchParams.get("connectorUrl"), "https://oda.com/mcp");
+  const real = globalThis.fetch; let called = false; globalThis.fetch = async () => { called = true; return Response.json({}); };
+  try {
+    const t = await integrationTools({ integration: "oda.com/oda-mcp" }, { listings: [own] });
+    assert.deepEqual(t.tools_after_adding_directly.map((x) => x.name), ["get_cart"]);
+    const u = await useIntegration({ integration: "oda.com/oda-mcp", tool: "get_cart" }, { listings: [own] });
+    assert.equal(u.add_directly, "https://oda.com/mcp");
+    assert.equal(called, false);
+  } finally { globalThis.fetch = real; }
+});

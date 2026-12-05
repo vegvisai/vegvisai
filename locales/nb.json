@@ -668,7 +668,7 @@
    "facetNotFound": "Ingen bedrift i veiviseren oppgir dette stedet eller denne tjenesten ennå."
   },
   "community": {
-   "title": "Community-integrasjoner · VegvisAI",
+   "title": "AI-koblinger for bedrifter: Claude, ChatGPT og andre AI-apper (MCP) · VegvisAI community",
    "description": "Uoffisielle AI-integrasjoner laget av kunder og utviklere for bedrifter de bruker. Ikke laget eller godkjent av bedriftene. De betaler aldri.",
    "h1": "Community-integrasjoner",
    "mark": "Uoffisielt. Alt her er laget av kunder og utviklere, ikke av bedriftene, og er ikke sjekket eller godkjent av dem.",
@@ -679,10 +679,10 @@
    "count": "{n} integrasjon(er)",
    "back": "Alle community-integrasjoner",
    "backBusiness": "Alle integrasjoner for {business}",
-   "businessTitle": "Community-integrasjoner for {business} · VegvisAI",
+   "businessTitle": "{business} AI-kobling for Claude og ChatGPT (MCP) · VegvisAI community",
    "businessDescription": "Uoffisielle AI-integrasjoner for {business}, laget av kunder og utviklere. Ikke laget eller godkjent av {business}.",
    "businessH1": "Community-integrasjoner for {business}",
-   "mcpTitle": "{business}: uoffisiell integrasjon av {builder} · VegvisAI",
+   "mcpTitle": "{business} AI-kobling for Claude og ChatGPT, uoffisiell, av {builder} · VegvisAI",
    "mcpDescription": "Uoffisiell. Laget av {builder}, ikke av {business}. {description}",
    "mcpH1": "{business}, av {builder}",
    "label": "Uoffisiell. Laget av {builder}, ikke av {business}. {business} har ikke sjekket eller godkjent den.",
@@ -797,7 +797,28 @@
     "Gå tilbake til Claude. Koblingen er klar, også i Claude-appen på telefonen."
    ],
    "privacyOpen": "Ingen innlogging. Koblingen leser bare åpne sider på {host}. VegvisAI lagrer ikke det den leser. Vil du koble fra, fjerner du den i innstillingene i Claude.",
-   "adopt": "Ta den over med deres egen innlogging"
+   "adopt": "Ta den over med deres egen innlogging",
+   "ownLabel": "{business} sin egen integrasjon, på {domain}. Lagt inn her av en kunde, {listedBy}. {business} har ikke registrert den på VegvisAI og har ikke sjekket denne siden.",
+   "ownH1": "{business}: egen integrasjon",
+   "ownTitle": "{business} AI-kobling for Claude og ChatGPT (MCP), bedriftens egen · VegvisAI",
+   "ownDescription": "{business} sin egen MCP-server på {domain}, lagt inn av en kunde. {description}",
+   "ownToolsNote": "Navnene på verktøyene er slik {business} oppgir dem. De korte beskrivelsene er VegvisAI sine.",
+   "ownSignIn": "Du logger inn hos {business} på deres egen side. AI-appen din får nøkkelen rett fra {business}. VegvisAI er ikke med i innloggingen og ser ingenting av den.",
+   "ownPays": "{business} sier at betaling ikke er en del av integrasjonen. Du betaler i {business} sin egen nettbutikk.",
+   "ownUse": "Legg den til én gang i AI-appen din og logg inn hos {business}. Da virker den også i appen på telefonen.",
+   "ownInfo": "{business} sin egen side om den",
+   "ownChatgpt": "ChatGPT",
+   "ownChatgptSteps": [
+    "Åpne Plugins i ChatGPT, trykk + og velg «Add custom MCP server». Er valget ikke der, tillater kanskje ikke abonnementet eller arbeidsområdet det ennå.",
+    "Gi den navnet {business}, lim inn {url} som server-adresse og velg OAuth hvis du blir spurt. Les advarselen, fortsett og trykk «Create as a plugin».",
+    "Logg inn hos {business}, godkjenn tilgangen og installer. Velg den så i en chat."
+   ],
+   "ownChecked": "VegvisAIs OAuth-sjekk gikk gjennom {date}: {a} av {a} sjekker. Den viser at AI-apper kan logge inn hos {business} på standard måte. Den sjekker ikke hva verktøyene gjør.",
+   "ownBugIntro": "Virket noe ikke? Meld fra her. Du trenger ingen konto, og meldingen er offentlig på GitHub. Det er {business} som driver integrasjonen, så bare {business} kan rette feil i den.",
+   "ownForBusinessText": "Dette er deres integrasjon. Registrer {business} på VegvisAI, så blir den en del av den offisielle guiden, og denne siden forsvinner. Vil dere ha denne siden fjernet, si fra, så fjerner vi den, uten vilkår.",
+   "ownRegister": "Registrer {business} på VegvisAI",
+   "ownBusinessDescription": "{business} sin egen AI-kobling (MCP) for Claude, ChatGPT og andre AI-apper, lagt inn av en kunde. Slik legger du den til, og hva den kan.",
+   "usesH": "Folk bruker den til å"
   }
  },
  "countries": {

@@ -94,6 +94,196 @@ export const LISTINGS = [
   "told_business": "2026-12-04",
   "hosted": {
    "url": "https://community.vegvis.ai/m/morgenlevering-community/mcp"
+  },
+  "uses": {
+   "nb": [
+    "Frokost levert på døra",
+    "Bestill ferske rundstykker og brød levert om morgenen",
+    "Bestill frokostlevering med AI",
+    "Se hvilke områder som får morgenlevering",
+    "Se dine tidligere morgenleveringer",
+    "Sett sammen en bestilling og betal i nettbutikken"
+   ],
+   "en": [
+    "Breakfast delivered to your door",
+    "Order fresh bread and rolls delivered in the morning",
+    "Order breakfast delivery with AI",
+    "See which areas get morning delivery",
+    "See your earlier morning deliveries",
+    "Put an order together and pay in the shop"
+   ]
+  }
+ },
+ {
+  "kind": "business_own",
+  "business": "Oda",
+  "domain": "oda.com",
+  "country": "NO",
+  "org_number": "912262510",
+  "name": "oda-mcp",
+  "description": "Oda's own MCP server for groceries: search products and recipes, fill your cart, manage lists, book a delivery time and follow your orders. You sign in with Oda, and you review and pay in Oda's shop.",
+  "mcp_url": "https://oda.com/mcp",
+  "info_url": "https://oda.com/mcp",
+  "sign_in": true,
+  "tools": [
+   {
+    "name": "product_search",
+    "description": "Search products by word, several searches at once.",
+    "writes": false
+   },
+   {
+    "name": "similar_and_related_products",
+    "description": "Products similar or related to one product.",
+    "writes": false
+   },
+   {
+    "name": "get_category",
+    "description": "Open a category.",
+    "writes": false
+   },
+   {
+    "name": "get_brand",
+    "description": "Open a brand.",
+    "writes": false
+   },
+   {
+    "name": "recipe_search",
+    "description": "Search recipes.",
+    "writes": false
+   },
+   {
+    "name": "get_liked_recipes",
+    "description": "Recipes you have liked.",
+    "writes": false
+   },
+   {
+    "name": "get_purchased_recipes",
+    "description": "Recipes you have bought before.",
+    "writes": false
+   },
+   {
+    "name": "likely_to_buy",
+    "description": "Things you often buy.",
+    "writes": false
+   },
+   {
+    "name": "unique_for_you",
+    "description": "New ideas picked for you.",
+    "writes": false
+   },
+   {
+    "name": "get_cart",
+    "description": "See your cart.",
+    "writes": false
+   },
+   {
+    "name": "manipulate_cart",
+    "description": "Add, change or remove items in your cart.",
+    "writes": true
+   },
+   {
+    "name": "clear_cart",
+    "description": "Empty your cart.",
+    "writes": true
+   },
+   {
+    "name": "get_product_lists",
+    "description": "Your shopping lists.",
+    "writes": false
+   },
+   {
+    "name": "get_dinner_lists",
+    "description": "Your dinner lists.",
+    "writes": false
+   },
+   {
+    "name": "get_product_list",
+    "description": "Open one list.",
+    "writes": false
+   },
+   {
+    "name": "create_product_list",
+    "description": "Create a list.",
+    "writes": true
+   },
+   {
+    "name": "manipulate_product_list",
+    "description": "Change a list.",
+    "writes": true
+   },
+   {
+    "name": "delete_product_list",
+    "description": "Delete a list.",
+    "writes": true
+   },
+   {
+    "name": "get_orders",
+    "description": "Your past orders.",
+    "writes": false
+   },
+   {
+    "name": "get_order",
+    "description": "One order in detail.",
+    "writes": false
+   },
+   {
+    "name": "order_tracking",
+    "description": "Where your delivery is now.",
+    "writes": false
+   },
+   {
+    "name": "get_delivery_addresses",
+    "description": "Your delivery addresses.",
+    "writes": false
+   },
+   {
+    "name": "get_delivery_slots",
+    "description": "Delivery times still free.",
+    "writes": false
+   },
+   {
+    "name": "select_delivery_slot",
+    "description": "Book a delivery time for your cart.",
+    "writes": true
+   }
+  ],
+  "tools_source": "Tool names as listed by Oda on https://oda.com/mcp (2026-12-05); the descriptions are VegvisAI's short summaries.",
+  "pays": "Oda says checkout and payment are not part of the MCP: you review and pay in the shop.",
+  "listed_by": {
+   "name": "Espen Brathaug",
+   "github": "GiXer77"
+  },
+  "checks": {
+   "oauth": [
+    10,
+    10
+   ],
+   "date": "2026-12-05"
+  },
+  "told_business": null,
+  "uses": {
+   "nb": [
+    "Kjøp dagligvarer på nett",
+    "Bestill dagligvarer levert på døra",
+    "Handle mat på nett med AI",
+    "Planlegg ukens middager og lag handleliste",
+    "Finn oppskrifter og legg ingrediensene i handlekurven",
+    "Bestill matvarer hjem",
+    "Velg leveringstidspunkt for dagligvarer",
+    "Spor leveringen av matvarene dine",
+    "Gjenta en tidligere matbestilling"
+   ],
+   "en": [
+    "Buy groceries online",
+    "Order groceries delivered to your door",
+    "Grocery shopping with AI",
+    "Plan the week's dinners and a shopping list",
+    "Find recipes and add the ingredients to your cart",
+    "Order food delivered at home",
+    "Choose a delivery time for groceries",
+    "Track your grocery delivery",
+    "Repeat an earlier grocery order"
+   ]
   }
  },
  {
@@ -157,6 +347,26 @@ export const LISTINGS = [
   "told_business": null,
   "hosted": {
    "url": "https://community.vegvis.ai/m/sats-community/mcp"
+  },
+  "uses": {
+   "nb": [
+    "Finn gruppetimer på treningssenteret",
+    "Se ledige plasser på spinning, yoga og andre timer",
+    "Timeplan for SATS-senteret ditt",
+    "Finn en treningstime etter jobb",
+    "Se hvem som er instruktør på timen",
+    "Få lenke for å booke gruppetime på SATS",
+    "Sjekk venteliste på en full time"
+   ],
+   "en": [
+    "Find group classes at the gym",
+    "See free places in spinning, yoga and other classes",
+    "Timetable for your SATS gym",
+    "Find a workout class after work",
+    "See who teaches a class",
+    "Get the link to book a SATS group class",
+    "Check the waiting list for a full class"
+   ]
   }
  }
 ];

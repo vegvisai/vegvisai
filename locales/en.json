@@ -638,7 +638,7 @@
    "facetNotFound": "No business in the guide lists this place or service yet."
   },
   "community": {
-   "title": "Community integrations · VegvisAI",
+   "title": "AI integrations for businesses: Claude, ChatGPT and other AI apps (MCP) · VegvisAI community",
    "description": "Unofficial AI integrations made by customers and developers for businesses they use. Not made or approved by the businesses. They never pay.",
    "h1": "Community integrations",
    "mark": "Unofficial. Everything here is made by customers and developers, not by the businesses, and is not checked or approved by them.",
@@ -649,10 +649,10 @@
    "count": "{n} integration(s)",
    "back": "All community integrations",
    "backBusiness": "All integrations for {business}",
-   "businessTitle": "Community integrations for {business} · VegvisAI",
+   "businessTitle": "{business} AI integration for Claude and ChatGPT (MCP) · VegvisAI community",
    "businessDescription": "Unofficial AI integrations for {business}, made by customers and developers. Not made or approved by {business}.",
    "businessH1": "Community integrations for {business}",
-   "mcpTitle": "{business}: unofficial integration by {builder} · VegvisAI",
+   "mcpTitle": "{business} AI integration for Claude and ChatGPT, unofficial, by {builder} · VegvisAI",
    "mcpDescription": "Unofficial. Made by {builder}, not by {business}. {description}",
    "mcpH1": "{business}, by {builder}",
    "label": "Unofficial. Made by {builder}, not by {business}. {business} has not checked or approved it.",
@@ -767,7 +767,28 @@
     "Go back to Claude. The connector is ready, also in the Claude app on your phone."
    ],
    "privacyOpen": "No sign-in. The connector reads only public pages on {host}. VegvisAI does not store what it reads. To disconnect, remove it in Claude's settings.",
-   "adopt": "Take it over with your own sign-in"
+   "adopt": "Take it over with your own sign-in",
+   "ownLabel": "{business}'s own integration, on {domain}. Listed here by a customer, {listedBy}. {business} has not registered it on VegvisAI and has not checked this page.",
+   "ownH1": "{business}: its own integration",
+   "ownTitle": "{business} AI integration for Claude and ChatGPT (MCP), the business's own · VegvisAI",
+   "ownDescription": "{business}'s own MCP server on {domain}, listed by a customer. {description}",
+   "ownToolsNote": "Tool names as {business} lists them. The short descriptions are VegvisAI's.",
+   "ownSignIn": "You sign in with {business} on its own page. Your AI app gets its key from {business} directly. VegvisAI is not part of the sign-in and sees nothing from it.",
+   "ownPays": "{business} says payment is not part of the integration. You pay in {business}'s own shop.",
+   "ownUse": "Add it once in your AI app and sign in with {business}. Then it also works in the app on your phone.",
+   "ownInfo": "{business}'s own page about it",
+   "ownChatgpt": "ChatGPT",
+   "ownChatgptSteps": [
+    "In ChatGPT, open Plugins, press + and choose «Add custom MCP server». If it is not there, your plan or workspace may not allow it yet.",
+    "Name it {business}, paste {url} as the server URL and choose OAuth if asked. Read the warning, continue, and press «Create as a plugin».",
+    "Sign in with {business}, approve the access and install it. Then choose it in a chat."
+   ],
+   "ownChecked": "VegvisAI's OAuth check passed {date}: {a} of {a} checks. It shows that AI apps can sign in with {business} the standard way. It does not check what the tools do.",
+   "ownBugIntro": "Did something not work? Report it here. You need no account, and the report is public on GitHub. {business} runs the integration, so only {business} can fix faults in it.",
+   "ownForBusinessText": "This is your integration. Register {business} on VegvisAI and it becomes part of the official guide, and this page goes. If you want this page removed, tell us and we remove it, without conditions.",
+   "ownRegister": "Register {business} on VegvisAI",
+   "ownBusinessDescription": "{business}'s own AI integration (MCP) for Claude, ChatGPT and other AI apps, listed by a customer. How to add it, and what it can do.",
+   "usesH": "People use it to"
   }
  },
  "countries": {

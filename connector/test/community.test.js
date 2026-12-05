@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { community, communityPrefix } from "../src/community.js";
+import { community, communityPrefix, communityIndex } from "../src/community.js";
 import { problems, fetched } from "../../community/check.mjs";
 
 const ORIGIN = "https://vegvis.ai";
@@ -147,4 +147,58 @@ test("an integration without sign-in gets the short guide and the open privacy t
   assert.match(html, /Steg for steg \(PC eller telefon\)/);
   assert.match(html, /Ingen innlogging\. Koblingen leser bare åpne sider/);
   assert.doesNotMatch(html, /bokmerket/);
+});
+
+const ownListing = (over = {}) => ({
+  kind: "business_own", business: "Eksempel Bakeri AS", domain: "bakeri.example.no", country: "NO", org_number: "912345678", name: "bakeri-mcp",
+  description: "The bakery's own MCP server.", mcp_url: "https://bakeri.example.no/mcp", info_url: "https://bakeri.example.no/mcp", sign_in: true,
+  tools: [{ name: "get_cart", description: "Your cart.", writes: false }], pays: "Payment happens in the shop.",
+  listed_by: { name: "Kari Kunde", github: "karikunde" }, checks: { oauth: [10, 10], date: "2026-12-05" }, told_business: null, ...over,
+});
+
+test("a business's own MCP listed by a customer: checked, labelled as the business's own, with add links", async () => {
+  assert.deepEqual(problems(ownListing(), { domain: "bakeri.example.no", name: "bakeri-mcp" }), []);
+  assert.ok(problems(ownListing({ mcp_url: "https://evil.example/mcp" })).some((p) => p.startsWith("mcp_url")));
+  assert.ok(problems(ownListing({ mcp_url: "http://bakeri.example.no/mcp" })).some((p) => p.startsWith("mcp_url")));
+  assert.ok(problems(ownListing({ sign_in: false })).some((p) => p.startsWith("sign_in")));
+  assert.ok(problems(ownListing({ checks: { oauth: [9, 10], date: "2026-12-05" } })).some((p) => p.startsWith("checks")));
+  assert.ok(problems(ownListing({ repository: "https://github.com/x/y" })).some((p) => p.startsWith("repository")));
+  assert.ok(problems(listing({ kind: "other" })).some((p) => p.startsWith("kind")));
+  const html = await (await get("/community/no/bakeri.example.no/bakeri-mcp/", data([ownListing()]))).text();
+  assert.match(html, /Eksempel Bakeri AS sin egen integrasjon, på bakeri\.example\.no\. Lagt inn her av en kunde, Kari Kunde/);
+  assert.doesNotMatch(html, /Uoffisiell\. Laget av/);
+  assert.match(html, /connectorUrl=https%3A%2F%2Fbakeri\.example\.no%2Fmcp/);
+  assert.match(html, /href="\/meld-inn\/"/);
+  assert.match(html, /id="bug-form"/);
+  const biz = await (await get("/community/bakeri.example.no/", data([ownListing()]))).text();
+  assert.match(biz, /Eksempel Bakeri AS: its own integration/);
+});
+
+test("community index.json and schema.org: labels kept, sorted by domain, script cannot be broken", async () => {
+  const r = communityIndex("https://vegvis.ai", [ownListing(), listing({ domain: "a.example.no", description: "x</script><b>" })]);
+  const j = await r.json();
+  assert.deepEqual(j.integrations.map((e) => e.domain), ["a.example.no", "bakeri.example.no"]);
+  assert.match(j.integrations[0].label, /^Unofficial\. Made by Kari Kunde/);
+  assert.match(j.integrations[1].label, /own integration on bakeri\.example\.no\. Listed by a customer/);
+  assert.equal(j.integrations[1].mcp_url, "https://bakeri.example.no/mcp");
+  const html = await (await get("/community/a.example.no/eksempel-bakeri-community/", data([listing({ domain: "a.example.no", description: "x</script><b>" })]))).text();
+  const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html);
+  assert.ok(ld);
+  assert.equal(JSON.parse(ld[1]).author.name, "Kari Kunde");
+  assert.doesNotMatch(ld[1], /<\/script>/);
+  const own = await (await get("/community/bakeri.example.no/bakeri-mcp/", data([ownListing()]))).text();
+  assert.equal(JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(own)[1]).author["@type"], "Organization");
+  assert.match(own, /<title>Eksempel Bakeri AS AI integration for Claude and ChatGPT \(MCP\), the business's own/);
+});
+
+test("uses are shown as visible text in the page's language and checked", async () => {
+  const l = ownListing({ uses: { nb: ["Kjøp dagligvarer på nett"], en: ["Buy groceries online"] } });
+  assert.deepEqual(problems(l, { domain: "bakeri.example.no", name: "bakeri-mcp" }), []);
+  assert.ok(problems(ownListing({ uses: { de: ["x"] } })).some((p) => p.startsWith("uses")));
+  assert.ok(problems(listing({ uses: { nb: ["<b>x</b>"] } })).some((p) => p.startsWith("uses")));
+  const nb = await (await get("/community/no/bakeri.example.no/bakeri-mcp/", data([l]))).text();
+  assert.match(nb, /<li>Kjøp dagligvarer på nett<\/li>/);
+  assert.match(nb, /"keywords":"Kjøp dagligvarer på nett"/);
+  const en = await (await get("/community/bakeri.example.no/bakeri-mcp/", data([l]))).text();
+  assert.match(en, /<li>Buy groceries online<\/li>/);
 });

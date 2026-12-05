@@ -1,95 +1,113 @@
 {
-  "business": "Morgenlevering",
-  "domain": "morgenlevering.no",
-  "country": "NO",
-  "org_number": "920333478",
-  "name": "morgenlevering-community",
-  "version": "0.3.3",
-  "description": "Delivery regions, products and your own orders at Morgenlevering. Can put together an order and make a link to the shop's payment page after you have said yes. You pay there yourself.",
-  "builder": {
-    "name": "Espen Brathaug",
-    "github": "GiXer77"
+ "business": "Morgenlevering",
+ "domain": "morgenlevering.no",
+ "country": "NO",
+ "org_number": "920333478",
+ "name": "morgenlevering-community",
+ "version": "0.3.3",
+ "description": "Delivery regions, products and your own orders at Morgenlevering. Can put together an order and make a link to the shop's payment page after you have said yes. You pay there yourself.",
+ "builder": {
+  "name": "Espen Brathaug",
+  "github": "GiXer77"
+ },
+ "repository": "https://github.com/GiXer77/community-mcps",
+ "path": "morgenlevering",
+ "commit": "f674bce9277187e1de157fc91468b2f965e2701f",
+ "files": {
+  "tools.mjs": "44c016b2a78ec6f7d4db4def1d6cc5db7e3e48a32470172a0c67eb89cab615fa",
+  "runtime.mjs": "8d79c44b8580ce6bef4372313858c12fce0b57653134fda9d979c8046df852f6",
+  "server.mjs": "6429d3571d4444e1c6983a1a4f84ca66b5540032e8f4cdb7831a6b72f3cda1b7",
+  "mcp.config.json": "2d9cf4dd2cf73f73b7858088afc3da055a337f81fbb5ab97bc69ae9843f3736a"
+ },
+ "sign_in": true,
+ "allowed_host": "api.morgenlevering.no",
+ "tools": [
+  {
+   "name": "regions",
+   "description": "Delivery regions of Morgenlevering, with the region id the other tools need and the order deadline. No sign-in.",
+   "writes": false
   },
-  "repository": "https://github.com/GiXer77/community-mcps",
-  "path": "morgenlevering",
-  "commit": "f674bce9277187e1de157fc91468b2f965e2701f",
-  "files": {
-    "tools.mjs": "44c016b2a78ec6f7d4db4def1d6cc5db7e3e48a32470172a0c67eb89cab615fa",
-    "runtime.mjs": "8d79c44b8580ce6bef4372313858c12fce0b57653134fda9d979c8046df852f6",
-    "server.mjs": "6429d3571d4444e1c6983a1a4f84ca66b5540032e8f4cdb7831a6b72f3cda1b7",
-    "mcp.config.json": "2d9cf4dd2cf73f73b7858088afc3da055a337f81fbb5ab97bc69ae9843f3736a"
+  {
+   "name": "search_products",
+   "description": "Search the products of Morgenlevering in one region: name, price, producer and which dates it can be delivered. No sign-in. Give a link to the product; the customer orders and pays on morgenlevering.no.",
+   "writes": false
   },
-  "sign_in": true,
-  "allowed_host": "api.morgenlevering.no",
-  "tools": [
-    {
-      "name": "regions",
-      "description": "Delivery regions of Morgenlevering, with the region id the other tools need and the order deadline. No sign-in.",
-      "writes": false
-    },
-    {
-      "name": "search_products",
-      "description": "Search the products of Morgenlevering in one region: name, price, producer and which dates it can be delivered. No sign-in. Give a link to the product; the customer orders and pays on morgenlevering.no.",
-      "writes": false
-    },
-    {
-      "name": "product",
-      "description": "One product of Morgenlevering in full: description, ingredients, allergens, price and delivery dates. No sign-in.",
-      "writes": false
-    },
-    {
-      "name": "my_profile",
-      "description": "The signed-in customer's own profile at Morgenlevering: whether the sign-in works and the e-mail is verified, and the number of company accounts. Uses the customer's own sign-in. Read only.",
-      "writes": false
-    },
-    {
-      "name": "my_addresses",
-      "description": "The signed-in customer's saved delivery addresses at Morgenlevering: street, entrance, postcode, city, region and which one is the main address. No names or phone numbers. Uses the customer's own sign-in. Read only.",
-      "writes": false
-    },
-    {
-      "name": "my_orders",
-      "description": "The signed-in customer's order history at Morgenlevering, newest first: delivery date, status, products, freight and total, with sums computed by the tool. No address, phone, e-mail or payment details. Uses the customer's own sign-in. Read only.",
-      "writes": false
-    },
-    {
-      "name": "prepare_order",
-      "description": "Put together an order at Morgenlevering and check it with the shop: products, delivery date, freight and total. Changes nothing and orders nothing. Say what to order with items (ids from search_products) or with same_as_last (the customer's latest order). Without a date it answers which dates work. With the customer's sign-in it uses a saved address and returns order_ref for checkout_link. With region_id instead it gives an estimate without sign-in. Always show the user the whole summary and ask: change something, keep shopping on morgenlevering.no, or go to checkout?",
-      "writes": false
-    },
-    {
-      "name": "checkout_link",
-      "description": "Go to checkout: registers the order from prepare_order at Morgenlevering and returns a link to the shop's payment page (Dintero), where the user pays with Vipps or card. Call it only after the user has seen the summary from prepare_order and clearly said yes to checkout. It never pays, and the order is not completed until the user has paid on that page. It takes only order_ref, so it orders exactly what was summarised.",
-      "writes": true
-    }
-  ],
-  "writes": [
-    {
-      "method": "POST",
-      "path": "/cart/check",
-      "what": "The shop's own check of a cart: freight and errors. Changes nothing."
-    },
-    {
-      "method": "POST",
-      "path": "/order",
-      "what": "Registers an order with payment type Dintero and returns the payment link. Not completed until the customer pays."
-    }
-  ],
-  "can_write": "check a cart with the shop and, only after the user has seen the summary and clearly said yes, register the order and return a link to the shop's payment page. The user pays there; without payment nothing is delivered.",
-  "never_pays": true,
-  "checks": {
-    "passed": [
-      33,
-      33
-    ],
-    "date": "2026-12-04"
+  {
+   "name": "product",
+   "description": "One product of Morgenlevering in full: description, ingredients, allergens, price and delivery dates. No sign-in.",
+   "writes": false
   },
-  "download": {
-    "url": "https://github.com/GiXer77/community-mcps/releases/download/morgenlevering-community-0.3.3/morgenlevering-community-0.3.3.mcpb",
-    "sha256": "4a429f5aabdae36b637b6627d3584436b690d8404c28501715e3150a13deb4ff"
+  {
+   "name": "my_profile",
+   "description": "The signed-in customer's own profile at Morgenlevering: whether the sign-in works and the e-mail is verified, and the number of company accounts. Uses the customer's own sign-in. Read only.",
+   "writes": false
   },
-  "told_business": "2026-12-04",
-  "hosted": {
-    "url": "https://community.vegvis.ai/m/morgenlevering-community/mcp"
+  {
+   "name": "my_addresses",
+   "description": "The signed-in customer's saved delivery addresses at Morgenlevering: street, entrance, postcode, city, region and which one is the main address. No names or phone numbers. Uses the customer's own sign-in. Read only.",
+   "writes": false
+  },
+  {
+   "name": "my_orders",
+   "description": "The signed-in customer's order history at Morgenlevering, newest first: delivery date, status, products, freight and total, with sums computed by the tool. No address, phone, e-mail or payment details. Uses the customer's own sign-in. Read only.",
+   "writes": false
+  },
+  {
+   "name": "prepare_order",
+   "description": "Put together an order at Morgenlevering and check it with the shop: products, delivery date, freight and total. Changes nothing and orders nothing. Say what to order with items (ids from search_products) or with same_as_last (the customer's latest order). Without a date it answers which dates work. With the customer's sign-in it uses a saved address and returns order_ref for checkout_link. With region_id instead it gives an estimate without sign-in. Always show the user the whole summary and ask: change something, keep shopping on morgenlevering.no, or go to checkout?",
+   "writes": false
+  },
+  {
+   "name": "checkout_link",
+   "description": "Go to checkout: registers the order from prepare_order at Morgenlevering and returns a link to the shop's payment page (Dintero), where the user pays with Vipps or card. Call it only after the user has seen the summary from prepare_order and clearly said yes to checkout. It never pays, and the order is not completed until the user has paid on that page. It takes only order_ref, so it orders exactly what was summarised.",
+   "writes": true
   }
+ ],
+ "writes": [
+  {
+   "method": "POST",
+   "path": "/cart/check",
+   "what": "The shop's own check of a cart: freight and errors. Changes nothing."
+  },
+  {
+   "method": "POST",
+   "path": "/order",
+   "what": "Registers an order with payment type Dintero and returns the payment link. Not completed until the customer pays."
+  }
+ ],
+ "can_write": "check a cart with the shop and, only after the user has seen the summary and clearly said yes, register the order and return a link to the shop's payment page. The user pays there; without payment nothing is delivered.",
+ "never_pays": true,
+ "checks": {
+  "passed": [
+   33,
+   33
+  ],
+  "date": "2026-12-04"
+ },
+ "download": {
+  "url": "https://github.com/GiXer77/community-mcps/releases/download/morgenlevering-community-0.3.3/morgenlevering-community-0.3.3.mcpb",
+  "sha256": "4a429f5aabdae36b637b6627d3584436b690d8404c28501715e3150a13deb4ff"
+ },
+ "told_business": "2026-12-04",
+ "hosted": {
+  "url": "https://community.vegvis.ai/m/morgenlevering-community/mcp"
+ },
+ "uses": {
+  "nb": [
+   "Frokost levert på døra",
+   "Bestill ferske rundstykker og brød levert om morgenen",
+   "Bestill frokostlevering med AI",
+   "Se hvilke områder som får morgenlevering",
+   "Se dine tidligere morgenleveringer",
+   "Sett sammen en bestilling og betal i nettbutikken"
+  ],
+  "en": [
+   "Breakfast delivered to your door",
+   "Order fresh bread and rolls delivered in the morning",
+   "Order breakfast delivery with AI",
+   "See which areas get morning delivery",
+   "See your earlier morning deliveries",
+   "Put an order together and pay in the shop"
+  ]
+ }
 }

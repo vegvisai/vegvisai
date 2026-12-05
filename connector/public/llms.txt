@@ -3,13 +3,18 @@
 > An open guide that helps AI assistants find businesses, public services and political parties' own words, starting with Norway. Get found by AI without paying anyone for it: the guide never ranks, placement cannot be bought, and businesses own their own data. Open source (Apache 2.0), open index (ODbL).
 
 ## Connector (MCP)
-- [VegvisAI connector](/mcp): Streamable HTTP, read-only. Tools: find_business, check_business, find_public_help, find_political_party, ai_check
+- [VegvisAI connector](/mcp): Streamable HTTP, no sign-in. Tools: find_business, check_business, find_public_help, find_political_party, ai_check, and find_integration, integration_tools, use_integration (one connector for the AI integrations of many businesses, tools loaded only when needed). It never pays and never signs in for anyone. Server card: [/.well-known/mcp.json](/.well-known/mcp.json)
 
 ## Open index (ODbL)
 - [Businesses in the guide](/businesses/) ([Norwegian](/bedrifter/)): one page per listed business, random order, never ranked, each linking to the business's own website. Grouped pages for «service in place»: /businesses/place/<place>/, /businesses/service/<service>/ and /businesses/service/<service>/<place>/ (Norwegian: /bedrifter/sted/…, /bedrifter/tjeneste/…).
 - [Businesses](/index/businesses-no.json): registered businesses that chose the open licence on their own domain. Signed monthly releases: [/index/releases.json](/index/releases.json)
 - [Public services in Norway](/index/public-no.json): state agencies by topic and the websites of all 357 municipalities. Links only.
 - [Political parties](/index/parties-no.json): the parties' own pages and programmes, alphabetical and never ranked. Not complete yet.
+
+## Community: AI integrations for businesses
+- [Community](/community/) ([Norwegian](/community/no/)): AI integrations (MCP) for businesses, kept apart from the official guide. Unofficial ones made by customers and developers, always labelled, and businesses' own integrations listed by customers. Random order on the pages, never ranked.
+- [All integrations as JSON](/community/index.json): business, label, MCP address, sign-in, tools and page for each.
+- [Wishes](/community/wishes/): businesses customers wish had an AI integration, alphabetical.
 
 ## Tools for businesses
 - [AI check](/check/) ([Norwegian](/sjekk/)): how does a website look to AI assistants? API: /api/sjekk?url=…

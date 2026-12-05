@@ -1,0 +1,29 @@
+{
+  "name": "ai.vegvis/vegvisai",
+  "title": "VegvisAI guide",
+  "version": "1.6.4",
+  "description": "Open guide to businesses in any country, Norwegian public services and parties, and AI integrations for businesses (official and community, always labelled). Never ranks; nothing can be bought.",
+  "websiteUrl": "https://vegvis.ai/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vegvis.ai/mcp"
+    }
+  ],
+  "authentication": {
+    "required": false
+  },
+  "tools": [
+    "find_business",
+    "check_business",
+    "find_public_help",
+    "find_political_party",
+    "ai_check",
+    "find_integration",
+    "integration_tools",
+    "use_integration"
+  ],
+  "registry": "https://registry.modelcontextprotocol.io/v0/servers?search=ai.vegvis/vegvisai",
+  "documentation": "https://vegvis.ai/docs/developers/",
+  "note": "Server card for the VegvisAI connector. The same server is in the official MCP registry as ai.vegvis/vegvisai."
+}

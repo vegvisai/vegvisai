@@ -9,12 +9,13 @@
       "identifier": "urn:air:vegvisai:mcp:veiviser",
       "type": "application/mcp",
       "url": "/mcp",
-      "description": "Guide connector (MCP), read-only: find businesses in any country that registered themselves, check a business, find free public services and political parties in Norway, and run an AI check of a website. Never ranks; nothing can be bought.",
+      "description": "Guide connector (MCP), no sign-in: find businesses in any country that registered themselves, check a business, find free public services and political parties in Norway, run an AI check of a website, and find AI integrations for a business (official ones and community ones, always labelled) and use their tools that need no sign-in. Never ranks; nothing can be bought; never pays.",
       "tags": [
         "guide",
         "businesses",
         "public-services",
-        "norway"
+        "norway",
+        "integrations"
       ],
       "extensions": {
         "ai.vegvis.local-business": {
@@ -91,6 +92,28 @@
       "description": "Businesses in the guide: one page per listed business in random order, each linking to the business's own website (Norwegian: /bedrifter/).",
       "tags": [
         "businesses",
+        "directory"
+      ]
+    },
+    {
+      "identifier": "urn:air:vegvisai:data:community",
+      "type": "application/json",
+      "url": "/community/index.json",
+      "description": "Community AI integrations (MCP) for businesses, kept apart from the official guide: unofficial ones made by customers and developers, and businesses' own integrations listed by customers. Each with its label, MCP address, sign-in, tools and page. Sorted by domain, never ranked.",
+      "tags": [
+        "community",
+        "integrations",
+        "mcp"
+      ]
+    },
+    {
+      "identifier": "urn:air:vegvisai:web:community",
+      "type": "text/html",
+      "url": "/community/",
+      "description": "Community AI integrations for businesses, with a guide to add each to Claude or ChatGPT, and wishes for new ones (Norwegian: /community/no/).",
+      "tags": [
+        "community",
+        "integrations",
         "directory"
       ]
     },

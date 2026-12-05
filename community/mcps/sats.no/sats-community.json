@@ -59,5 +59,25 @@
  "told_business": null,
  "hosted": {
   "url": "https://community.vegvis.ai/m/sats-community/mcp"
+ },
+ "uses": {
+  "nb": [
+   "Finn gruppetimer på treningssenteret",
+   "Se ledige plasser på spinning, yoga og andre timer",
+   "Timeplan for SATS-senteret ditt",
+   "Finn en treningstime etter jobb",
+   "Se hvem som er instruktør på timen",
+   "Få lenke for å booke gruppetime på SATS",
+   "Sjekk venteliste på en full time"
+  ],
+  "en": [
+   "Find group classes at the gym",
+   "See free places in spinning, yoga and other classes",
+   "Timetable for your SATS gym",
+   "Find a workout class after work",
+   "See who teaches a class",
+   "Get the link to book a SATS group class",
+   "Check the waiting list for a full class"
+  ]
  }
 }

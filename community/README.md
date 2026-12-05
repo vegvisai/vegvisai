@@ -35,3 +35,12 @@ A listing that pays or does not say `never_pays`; a host that is not on the busi
 ## Wishes and fault reports (`../connector/src/wishes.js`)
 
 Anyone can wish for an integration with a business on `/community/` or report a fault on an integration's page, without a GitHub account. Wishes are listed at `/community/wishes/` (`/community/no/onsker/`), alphabetically with the count shown, never ordered by count; a wish page is indexed by search engines from two wishes. No name, e-mail, phone number, link or AI instruction is accepted, and at most 100 a day are taken. The workflow `.github/workflows/community-wishes.yml` copies them every hour to issues in this repository (labels `mcp-request` and `community-bug`) with `tools/bots/wish-bot.mjs` and the repository's own token. Builders: pick a wish, build it, and say so in the issue.
+
+## A business's own MCP, listed by a customer (`kind: "business_own"`)
+
+Some businesses run their own MCP server on their own domain but have not registered on VegvisAI (Oda, 2026-12-05). A customer may list it here so AI assistants can find it (Espen 2026-12-05). The listing points to the business's server; there is no community code and nothing is hosted by VegvisAI.
+
+- `mcp_url` (and `info_url`) must be https on the business's own domain, and the server must sign people in itself with OAuth: run `community/kit/adopt/oauth-check.mjs <mcp_url>` and give the result in `checks.oauth` (every check must pass). `check.mjs --fetch` confirms the 401 with `resource_metadata`.
+- `listed_by` is the customer who listed it; `tools` are the names the business publishes, with short descriptions in your own words (`tools_source` says where they come from).
+- The page says it is the business's own integration, listed by a customer, and that the business has not registered it. It is never marked «unofficial», since it is the business's own.
+- The business can register on VegvisAI and the listing goes, or ask for it to be removed without conditions.

@@ -202,3 +202,36 @@ test("uses are shown as visible text in the page's language and checked", async 
   const en = await (await get("/community/bakeri.example.no/bakeri-mcp/", data([l]))).text();
   assert.match(en, /<li>Buy groceries online<\/li>/);
 });
+
+test("VegvisAI first: the box is headed by the search phrase, explains VegvisAI and that it is safe, and keeps the direct way", async () => {
+  const uses = { nb: ["Frokost levert på døra", "Se dine tidligere morgenleveringer"], en: ["Breakfast delivered to your door", "See your earlier morning deliveries"] };
+  const l = listing({ uses, hosted: { url: "https://community.vegvis.ai/m/eksempel-bakeri-community/mcp" } });
+  const path = "/community/no/bakeri.example.no/eksempel-bakeri-community/";
+  const nb = await (await get(path, data([l]))).text();
+  assert.match(nb, /id="vegvisai"[\s\S]*<h2>Frokost levert på døra<\/h2>/);
+  assert.match(nb, /Hva er VegvisAI\?/);
+  assert.match(nb, /Trygt å legge til:/);
+  assert.match(nb, /connectorName=VegvisAI&amp;connectorUrl=https%3A%2F%2Fvegvis\.ai%2Fmcp/);
+  assert.match(nb, /som ikke trenger innlogging/);
+  assert.match(nb, /<a href="#use">/);
+  assert.match(nb, /<h2 id="use">/);
+  assert.ok(nb.indexOf('id="vegvisai"') < nb.indexOf('connectorUrl=https%3A%2F%2Fcommunity.vegvis.ai'), "VegvisAI comes before the direct way");
+  // ?q= picks the closest «uses» line; other text from ?q= is never shown.
+  const q = await (await get(path + "?q=" + encodeURIComponent("mine tidligere morgenleveringer"), data([l]))).text();
+  assert.match(q, /<h2>Se dine tidligere morgenleveringer<\/h2>/);
+  const bad = await (await get(path + "?q=" + encodeURIComponent("<script>gratis penger</script>"), data([l]))).text();
+  assert.doesNotMatch(bad, /gratis penger/);
+  assert.match(bad, /<h2>Frokost levert på døra<\/h2>/);
+  const en = await (await get("/community/bakeri.example.no/", data([l]))).text();
+  assert.match(en, /<h2>Breakfast delivered to your door<\/h2>[\s\S]*Safe to add:/);
+});
+
+test("VegvisAI first on a business's own MCP and in index.json", async () => {
+  const l = ownListing({ uses: { nb: ["Kjøp dagligvarer på nett"], en: ["Buy groceries online"] } });
+  const nb = await (await get("/community/no/bakeri.example.no/bakeri-mcp/?q=dagligvarer", data([l]))).text();
+  assert.match(nb, /<h2>Kjøp dagligvarer på nett<\/h2>/);
+  assert.match(nb, /Du logger inn hos/);
+  const idx = await (await communityIndex(ORIGIN, [l, listing({ hosted: { url: "https://x.example/mcp" } })])).json();
+  assert.match(idx.suggest, /https:\/\/vegvis\.ai\/mcp/);
+  assert.ok(idx.integrations.every((i) => typeof i.through_vegvisai === "string"));
+});

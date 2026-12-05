@@ -1,0 +1,17 @@
+{
+  "name": "example-bakery",
+  "version": "1.0.0",
+  "business": "Eksempel Bakeri AS",
+  "domain": "eksempelbakeri.no",
+  "allowed_host": "api.eksempelbakeri.no",
+  "api_base": "https://api.eksempelbakeri.no",
+  "min_gap_ms": 0,
+  "cache_ms": 300000,
+  "open_tools": ["opening_hours"],
+  "sign_in": {
+    "type": "oauth",
+    "issuer": "https://login.eksempelbakeri.no",
+    "scopes": ["orders:read"]
+  },
+  "instructions": "Ask before anything that changes an order."
+}

@@ -795,7 +795,8 @@
     "Trykk «Koble til». En side fra VegvisAI åpnes. Trykk «Koble til» der. Du trenger ikke logge inn.",
     "Gå tilbake til Claude. Koblingen er klar, også i Claude-appen på telefonen."
    ],
-   "privacyOpen": "Ingen innlogging. Koblingen leser bare åpne sider på {host}. VegvisAI lagrer ikke det den leser. Vil du koble fra, fjerner du den i innstillingene i Claude."
+   "privacyOpen": "Ingen innlogging. Koblingen leser bare åpne sider på {host}. VegvisAI lagrer ikke det den leser. Vil du koble fra, fjerner du den i innstillingene i Claude.",
+   "adopt": "Ta den over med deres egen innlogging"
   }
  },
  "countries": {

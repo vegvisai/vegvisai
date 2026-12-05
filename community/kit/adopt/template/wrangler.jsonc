@@ -1,0 +1,9 @@
+// The adopted MCP on your own domain. Copy tools.mjs from the community MCP into this folder, fill in
+// mcp.config.json, then: npx wrangler deploy. Change the route to your own domain.
+{
+  "name": "example-bakery-mcp",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_als"],
+  "routes": [{ "pattern": "mcp.eksempelbakeri.no", "custom_domain": true }]
+}

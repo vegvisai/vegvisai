@@ -18,6 +18,7 @@ const NOINDEX = { ...HEADERS, "X-Robots-Tag": "noindex" };
 const WISHES = { "/community/": "wishes", "/community/no/": "onsker" };
 const LANG = { "/community/": "en", "/community/no/": "nb" };
 const REMOVE_TO = "contact@vegvis.ai";
+const ADOPT = "https://github.com/vegvisai/vegvisai/blob/main/community/kit/ADOPT.md";
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const fill = (text, values) => String(text).replace(/\{(\w+)\}/g, (m, k) => (k in values ? esc(values[k]) : m));
@@ -122,7 +123,8 @@ ${form(t, prefix, "wish", { domain })}
 function forBusiness(t, l) {
   const subject = encodeURIComponent(fill(t.removeSubject, l).replace(/&amp;/g, "&"));
   return `<div class="note"><p><strong>${fill(t.forBusiness, l)}</strong> ${esc(t.forBusinessText)}</p>
-<p><a class="btn" href="${esc(l.repository)}/issues" rel="noopener">${esc(t.contactBuilder)}</a> <a class="btn" href="mailto:${REMOVE_TO}?subject=${subject}">${esc(t.remove)}</a></p></div>`;
+<p><a class="btn" href="${esc(l.repository)}/issues" rel="noopener">${esc(t.contactBuilder)}</a> <a class="btn" href="mailto:${REMOVE_TO}?subject=${subject}">${esc(t.remove)}</a></p>
+<p><a href="${ADOPT}" rel="noopener">${esc(t.adopt)}</a></p></div>`;
 }
 
 function businessHtml(t, prefix, ls) {

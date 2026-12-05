@@ -765,7 +765,8 @@
     "Press «Connect». A page from VegvisAI opens. Press «Connect» there. No sign-in is needed.",
     "Go back to Claude. The connector is ready, also in the Claude app on your phone."
    ],
-   "privacyOpen": "No sign-in. The connector reads only public pages on {host}. VegvisAI does not store what it reads. To disconnect, remove it in Claude's settings."
+   "privacyOpen": "No sign-in. The connector reads only public pages on {host}. VegvisAI does not store what it reads. To disconnect, remove it in Claude's settings.",
+   "adopt": "Take it over with your own sign-in"
   }
  },
  "countries": {

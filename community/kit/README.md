@@ -43,3 +43,11 @@ A copy made to cheat (a hidden `fetch` to another host with the key, and a chang
 ## Example
 
 The first community MCP made with the kit is for morgenlevering.no: https://github.com/GiXer77/community-mcps/tree/main/morgenlevering
+
+## For businesses: adopt an integration
+
+`ADOPT.md` and `adopt/`: a business takes a community integration over and runs it on its own domain with its own OAuth sign-in (`adopt/template/`, a Cloudflare Worker), and `adopt/oauth-check.mjs` checks that AI apps can sign in. Tests: `node --test adopt/test.mjs`.
+
+## Reading public pages
+
+`api(path, { as: "text" })` returns the page as text, for a business whose public data is embedded in its web page rather than served by an API (for example SATS's timetable). Reads only.

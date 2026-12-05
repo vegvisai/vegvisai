@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { findIntegration, integrationTools, useIntegration } from "../src/integrations.js";
+import { findIntegration, integrationTools, useIntegration, howToAdd } from "../src/integrations.js";
 
 const L = (over = {}) => ({ business: "SATS", domain: "sats.no", name: "sats-community", description: "Group class timetables at SATS.", builder: { name: "Kari" },
   sign_in: false, tools: [{ name: "find_classes", description: "Classes" }], hosted: { url: "https://community.vegvis.ai/m/sats-community/mcp" }, ...over });
@@ -40,8 +40,23 @@ test("integration_tools and use_integration go only to the hosted public endpoin
     assert.match(u.label, /^Unofficial/);
     const no = await useIntegration({ integration: "morgenlevering.no/morgenlevering-community", tool: "my_orders" }, { listings: [ML] });
     assert.match(no.add_directly, /\/m\/morgenlevering-community\/mcp$/);
+    assert.match(no.how_to_add.claude.link, /connectorUrl=https%3A%2F%2Fcommunity\.vegvis\.ai%2Fm%2Fmorgenlevering-community%2Fmcp/);
+    assert.ok(t.how_to_add.chatgpt.steps.length);
     assert.ok((await useIntegration({ integration: "evil.example/x", tool: "a" }, { listings: [ML] })).error);
     assert.ok((await useIntegration({ integration: "morgenlevering.no/morgenlevering-community", tool: "../x" }, { listings: [ML] })).error);
     assert.ok(seen.every(([u, , r]) => u.startsWith("https://community.vegvis.ai/m/morgenlevering-community/public") && r === "manual"));
   } finally { globalThis.fetch = real; }
+});
+
+test("how_to_add gives a Claude link and ChatGPT steps for official and signed-in integrations", async () => {
+  const official = { name: "Eksempel Bakeri AS", domain: "bakeri.example.no", open_for_ai: { mcp: "https://bakeri.example.no/mcp" } };
+  const r = await findIntegration({ business: "SATS" }, "https://vegvis.ai", { listings: [L(), ML], listed: async () => [official] });
+  const o = r.integrations.find((i) => i.kind.startsWith("official"));
+  const u = new URL(o.how_to_add.claude.link);
+  assert.equal(u.origin + u.pathname, "https://claude.ai/customize/connectors");
+  assert.equal(u.searchParams.get("connectorUrl"), "https://bakeri.example.no/mcp");
+  assert.equal(u.searchParams.get("connectorName"), "Eksempel Bakeri AS");
+  assert.equal(r.integrations.find((i) => i.integration === "sats.no/sats-community").how_to_add, undefined);
+  assert.equal(howToAdd("x", "http://plain.example/mcp"), undefined);
+  assert.equal(howToAdd("x", "javascript:alert(1)"), undefined);
 });

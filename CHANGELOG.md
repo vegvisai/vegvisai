@@ -4,6 +4,7 @@ What changed in VegvisAI, newest first. The same list is on the website: [vegvis
 
 ## Unreleased
 
+- Connector 1.6.1 (5 December 2026): when an integration needs the person's own sign-in (an official MCP with the business's OAuth, or a community one), `find_integration`, `integration_tools` and `use_integration` return `how_to_add`: a link that opens Claude's «add custom connector» with the name and address filled in, and the steps for ChatGPT. The person adds it once and signs in with the business; VegvisAI is not in the sign-in.
 - Pull requests that add or change a community listing are checked automatically (`.github/workflows/community.yml`, 5 December 2026). The check runs from the base branch, reads the pull request as data and compares it with the builder's repository at the pinned commit.
 
 ## v1.6.0, 5 December 2026: community integrations through one connector, wishes without GitHub

@@ -27,6 +27,33 @@ const hostedOf = (l) => {
 };
 const idOf = (l) => `${l.domain}/${l.name}`;
 
+// How the person adds an integration to their own AI app, once (Espen 2026-12-05). The sign-in then
+// goes straight between the AI app and the business (OAuth) or the hosted MCP; VegvisAI is not in it.
+// The Claude link is the same one the community pages use («Add to Claude»).
+export function howToAdd(name, url) {
+  if (!/^https:\/\//.test(String(url || ""))) return undefined;
+  return {
+    address: url,
+    claude: {
+      link: `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent(name)}&connectorUrl=${encodeURIComponent(url)}`,
+      steps: [
+        "Open the link on claude.ai (on a computer or in a phone browser). Claude shows the name and address filled in, with a warning that the connector was suggested by a link. Check that the address is the one above, then press Add.",
+        "Press Connect and sign in on the page that opens, if it asks. That page belongs to whoever runs the integration, not to VegvisAI.",
+        "Done. The connector follows the Claude account, so it also works in the Claude app on the phone.",
+      ],
+    },
+    chatgpt: {
+      steps: [
+        "On chatgpt.com on a computer: Settings, then Apps & Connectors, then Advanced settings, and turn on Developer mode (the menu names can change).",
+        "Create a new connector, give it a name and paste the address above, then sign in on the page that opens, if it asks.",
+        "Start a new chat and choose the connector there.",
+      ],
+    },
+    other_apps: "Any app that supports remote MCP servers: add the address above as a remote MCP server.",
+    say_to_user: "Give the person the Claude link or the steps for their AI app. Adding it is their choice; never add or sign in for them.",
+  };
+}
+
 function communityEntry(l, origin) {
   const h = hostedOf(l);
   return {
@@ -40,6 +67,7 @@ function communityEntry(l, origin) {
     needs_sign_in: !!l.sign_in,
     usable_here: !!h,
     add_directly: h ? `${h.origin}/m/${h.name}/mcp` : null,
+    how_to_add: h && l.sign_in ? howToAdd(`${l.business} (community)`, `${h.origin}/m/${h.name}/mcp`) : undefined,
     page: `${origin}/community/${l.domain}/${l.name}/`,
   };
 }
@@ -54,7 +82,8 @@ function officialEntry(e) {
     mcp_server: o.mcp || null,
     webmcp_tools: o.webmcp?.length ? o.webmcp : undefined,
     openapi: o.openapi || undefined,
-    note: "Published by the business on its own domain. Add its MCP server in your AI app to use it; VegvisAI does not call it for you.",
+    how_to_add: o.mcp ? howToAdd(e.name, o.mcp) : undefined,
+    note: "Published by the business on its own domain. The person adds its MCP server to their AI app once (how_to_add) and signs in with the business; then the AI uses it directly, also on the phone. VegvisAI does not call it for them.",
   };
 }
 
@@ -66,7 +95,7 @@ export async function findIntegration({ business, need } = {}, origin, { listing
   return {
     found: community.length + official.length,
     integrations: shuffle([...community.map((l) => communityEntry(l, origin)), ...official.map(officialEntry)]),
-    how: "Random order; nothing here is ranked or bought. For a community integration with usable_here true, call integration_tools, then use_integration for tools that need no sign-in. Tools that need the person's own sign-in work only after the person adds the integration directly (add_directly).",
+    how: "Random order; nothing here is ranked or bought. For a community integration with usable_here true, call integration_tools, then use_integration for tools that need no sign-in. Tools that need the person's own sign-in work only after the person adds the integration directly (add_directly); how_to_add has a ready Claude link and the steps for ChatGPT.",
   };
 }
 
@@ -94,6 +123,7 @@ export async function integrationTools({ integration } = {}, { listings = [] } =
     tools_here: r.body.tools,
     tools_after_adding_directly: (hit.l.tools || []).filter((t) => !here.has(t.name)).map((t) => ({ name: t.name, description: t.description })),
     add_directly: `${hit.h.origin}/m/${hit.h.name}/mcp`,
+    how_to_add: hit.l.sign_in ? howToAdd(`${hit.l.business} (community)`, `${hit.h.origin}/m/${hit.h.name}/mcp`) : undefined,
   };
 }
 
@@ -102,7 +132,7 @@ export async function useIntegration({ integration, tool, arguments: args } = {}
   if (!hit?.h) return { error: "Unknown integration, or not usable through this connector. Use find_integration first." };
   if (typeof tool !== "string" || !/^[a-z0-9_]{1,60}$/.test(tool)) return { error: "Give the tool name from integration_tools." };
   const r = await call(`${hit.h.origin}/m/${hit.h.name}/public`, { method: "POST", body: JSON.stringify({ tool, arguments: args && typeof args === "object" ? args : {} }) });
-  if (r.status === 403) return { error: r.body.error, add_directly: `${hit.h.origin}/m/${hit.h.name}/mcp` };
+  if (r.status === 403) return { error: r.body.error, add_directly: `${hit.h.origin}/m/${hit.h.name}/mcp`, how_to_add: howToAdd(`${hit.l.business} (community)`, `${hit.h.origin}/m/${hit.h.name}/mcp`) };
   if (r.status === 429) return { error: "Many calls in a short time. Wait a minute." };
   if (!r.ok) return { label: r.body.label, error: r.body.error || "The integration did not answer. Try again in a while." };
   return { integration: idOf(hit.l), label: r.body.label, data: r.body.data };

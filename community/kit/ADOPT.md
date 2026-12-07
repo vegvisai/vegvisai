@@ -2,7 +2,7 @@
 
 A customer has built an unofficial integration for your business on [vegvis.ai/community](https://vegvis.ai/community/). You decide what happens to it. You can leave it, ask for changes, have it removed, or take it over and run it yourself with **your own sign-in**. This guide is for the last choice.
 
-What you get: the same tools, on your own domain, with your own login page. The member signs in with you, the AI app (Claude, ChatGPT and others) gets a token from you, and the token goes only to your own API. Nobody else is in the path: not the builder, not VegvisAI. Booking, ordering and other changes can then happen safely through the AI, because you control the sign-in and what each token may do.
+What you get: the same tools, on your own domain, with your own login page. The member signs in with you, the AI app (Claude, ChatGPT and others) gets a token from you, and the token goes only to your own API. Nobody else is in the path: not the developer, not VegvisAI. Booking, ordering and other changes can then happen safely through the AI, because you control the sign-in and what each token may do.
 
 An afternoon for a developer who knows your API and your login.
 

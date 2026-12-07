@@ -32,7 +32,7 @@ The business card always lives on the business's own domain. The index only hold
 
 ## Where we are going
 
-The direction we are building towards: AI integrations that make it easier to be a customer. Businesses build their own; where they have not yet, the community may build unofficial ones, always marked as such, and the customer always pays at the business. Builders and businesses are encouraged to help each other. The community part is not open yet, and the rules are plans. Read [the direction](docs/en/direction.md) ([Norwegian](docs/no/direction.md)).
+The direction we are building towards: AI integrations that make it easier to be a customer. Businesses build their own; where they have not yet, the community may build unofficial ones, always marked as such, and the customer always pays at the business. Developers and businesses are encouraged to help each other. The community part is not open yet, and the rules are plans. Read [the direction](docs/en/direction.md) ([Norwegian](docs/no/direction.md)).
 
 ## Join the dugnad
 

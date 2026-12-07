@@ -26,7 +26,7 @@ const runs = ["", "--env"].map((mode) => {
 });
 for (const r of runs) process.stdout.write(r.out);
 if (runs.some((r) => !r.ok)) {
-  console.error("Not packed: the builder's test failed.");
+  console.error("Not packed: the developer's test failed.");
   process.exit(1);
 }
 
@@ -48,7 +48,7 @@ const manifest = {
     `${label} ${config.business} has not approved this tool; using it may break its terms, and the risk is yours. ` +
     (config.sign_in ? "Your sign-in gives full access to your account: never paste it into a chat or show it in a screenshot. " : "") +
     (config.can_write ? `It never pays. It can ${config.can_write}` : `Ordering and payment happen on ${config.domain}.`),
-  author: { name: config.builder || "community builder" },
+  author: { name: config.builder || "community developer" },
   ...(config.source?.startsWith("https://") ? { repository: { type: "git", url: config.source } } : {}),
   server: {
     type: "node",
@@ -100,7 +100,7 @@ const report = [
   "",
   `Label: «${label}»`,
   "",
-  ...runs.map((r) => `## Builder's test, sign-in from ${r.mode === "file" ? "file" : "settings"}\n\n${r.out}`),
+  ...runs.map((r) => `## Developer's test, sign-in from ${r.mode === "file" ? "file" : "settings"}\n\n${r.out}`),
 ].join("\n");
 writeFileSync(join(DIR, "dist", `REPORT-${config.version}.md`), report + "\n");
 console.log(`\nPacked: ${out}\nsha256: ${sha(out)}\nReport: ${join(DIR, "dist", `REPORT-${config.version}.md`)}`);

@@ -86,7 +86,7 @@ export function problems(l, where = {}) {
   }
   need(l.never_pays === true, "never_pays: must be true. A listed MCP never pays.");
   need(usesOk(l.uses), "uses: { \"nb\": [...], \"en\": [...] }, at most 12 short phrases each.");
-  need(Array.isArray(l.checks?.passed) && l.checks.passed.length === 2 && l.checks.passed.every((n) => Number.isInteger(n) && n > 0) && /^\d{4}-\d{2}-\d{2}$/.test(l.checks?.date || ""), "checks: the builder's test must have passed both ways (two counts and a date).");
+  need(Array.isArray(l.checks?.passed) && l.checks.passed.length === 2 && l.checks.passed.every((n) => Number.isInteger(n) && n > 0) && /^\d{4}-\d{2}-\d{2}$/.test(l.checks?.date || ""), "checks: the developer's test must have passed both ways (two counts and a date).");
   if (l.download != null) need(/^https:\/\/github\.com\/[^\s<>"]+\.mcpb$/.test(l.download.url || "") && SHA.test(l.download.sha256 || "") && (!repo || l.download.url.startsWith(l.repository + "/releases/download/")), "download: a .mcpb in a release of the same repository, with its sha256.");
   if (l.hosted != null) need(/^https:\/\/(community\.vegvis\.ai|community-mcp-test\.testplattform\.workers\.dev)\/m\/[a-z0-9-]+\/mcp$/.test(l.hosted?.url || "") && l.hosted.url.includes(`/m/${l.name}/mcp`), "hosted: the address of this MCP on the VegvisAI server (https, /m/<name>/mcp), or null.");
   need(l.told_business == null || /^\d{4}-\d{2}-\d{2}$/.test(l.told_business), "told_business: the date you told the business, or null.");

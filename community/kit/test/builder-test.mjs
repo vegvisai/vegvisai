@@ -164,7 +164,7 @@ finish();
 
 function finish() {
   const failed = results.filter((r) => !r.ok);
-  const head = `Builder's test, ${new Date().toISOString().slice(0, 10)}, ${config?.name ?? DIR} ${config?.version ?? ""}, ` +
+  const head = `Developer's test, ${new Date().toISOString().slice(0, 10)}, ${config?.name ?? DIR} ${config?.version ?? ""}, ` +
     `tools.mjs sha256 ${existsSync(join(DIR, "tools.mjs")) ? sha(readFileSync(join(DIR, "tools.mjs"))) : "-"}, ` +
     `sign-in ${VIA_ENV ? "from settings (environment)" : "from file"}`;
   const table = ["| Check | Result | Detail |", "| --- | --- | --- |", ...results.map((r) => `| ${r.name} | ${r.ok ? "pass" : "FAIL"} | ${r.detail.replace(/\|/g, "/")} |`)].join("\n");

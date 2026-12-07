@@ -38,7 +38,7 @@ const MSG = {
     listing: "Unknown integration.",
     cap: "Many wishes today. Try again tomorrow.",
     wishSaved: "Thank you! Your wish is saved and shown on the page for the business. It is copied to GitHub within an hour.",
-    bugSaved: "Thank you! The report is saved and copied to GitHub within an hour, where the builder sees it.",
+    bugSaved: "Thank you! The report is saved and copied to GitHub within an hour, where the developer sees it.",
   },
   nb: {
     domain: "Skriv nettadressen til bedriften, for eksempel bakeri.no.",
@@ -51,7 +51,7 @@ const MSG = {
     listing: "Ukjent integrasjon.",
     cap: "Mange ønsker i dag. Prøv igjen i morgen.",
     wishSaved: "Takk! Ønsket ditt er lagret og vises på siden for bedriften. Det kopieres til GitHub innen en time.",
-    bugSaved: "Takk! Meldingen er lagret og kopieres til GitHub innen en time, der byggeren ser den.",
+    bugSaved: "Takk! Meldingen er lagret og kopieres til GitHub innen en time, der utvikleren ser den.",
   },
 };
 export const msg = (lang, key) => (MSG[lang] ?? MSG.en)[key];

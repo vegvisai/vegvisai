@@ -4,7 +4,7 @@
 //   node kit/letter.mjs <folder of your MCP>
 //
 // Writes dist/letter-to-the-business.md with a draft in English and Norwegian,
-// filled in from mcp.config.json. Builders are encouraged to tell the business
+// filled in from mcp.config.json. Developers are encouraged to tell the business
 // what they have made. Whether you send it is up to you; write it in your own
 // words. Nothing is sent by this script.
 
@@ -91,7 +91,7 @@ const out = `# Draft: a message to ${c.business}
 
 Made by \`kit/letter.mjs\` from \`mcp.config.json\` (${c.name} ${c.version}). A draft, not sent by anyone.
 
-Builders are encouraged to tell the business what they have made, before it is listed. It is up to you whether you send it. Send it from your own address and sign with your own name: you are the builder, not VegvisAI. Write it in your own words, fill in the brackets, and check that every sentence is true for your MCP. Look for an address for customer service or, better, a named person for product or technology at ${c.domain}.
+Developers are encouraged to tell the business what they have made, before it is listed. It is up to you whether you send it. Send it from your own address and sign with your own name: you are the developer, not VegvisAI. Write it in your own words, fill in the brackets, and check that every sentence is true for your MCP. Look for an address for customer service or, better, a named person for product or technology at ${c.domain}.
 
 ## English
 

@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Check every changed listing against the rules and the builder's repository
+      - name: Check every changed listing against the rules and the developer's repository
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |

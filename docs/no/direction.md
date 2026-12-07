@@ -32,7 +32,7 @@ Mange bedrifter har ikke begynt. Kunder og utviklere kan bygge uoffisielle integ
 
 ## Hjelp hverandre
 
-Vi oppfordrer byggere og bedrifter til å snakke sammen. Byggeren har vist hva som er mulig, sett fra kundens side. Bedriften kjenner sine egne systemer og kan si hva som er riktig, hva som mangler, og hva den ikke ønsker. Byggere oppfordres til å si fra til bedriften før de lister noe. Vi gjør det enkelt, men det er ikke et vilkår for å bli listet, fordi vi ikke kan garantere at en melding kommer fram eller blir besvart. Et nei fra bedriften gjelder alltid, når det enn kommer. Hver integrasjon lenker til byggerens side på GitHub, så bedriften vet hvor den kan ta kontakt. En bedrift som vil, kan gi byggeren et bedre grensesnitt, be om endringer, eller overta integrasjonen. Hva de to avtaler seg imellom, er deres sak. VegvisAI tar ingen andel, og samarbeid gir aldri bedre plassering.
+Vi oppfordrer utviklere og bedrifter til å snakke sammen. Utvikleren har vist hva som er mulig, sett fra kundens side. Bedriften kjenner sine egne systemer og kan si hva som er riktig, hva som mangler, og hva den ikke ønsker. Utviklere oppfordres til å si fra til bedriften før de lister noe. Vi gjør det enkelt, men det er ikke et vilkår for å bli listet, fordi vi ikke kan garantere at en melding kommer fram eller blir besvart. Et nei fra bedriften gjelder alltid, når det enn kommer. Hver integrasjon lenker til utviklerens side på GitHub, så bedriften vet hvor den kan ta kontakt. En bedrift som vil, kan gi utvikleren et bedre grensesnitt, be om endringer, eller overta integrasjonen. Hva de to avtaler seg imellom, er deres sak. VegvisAI tar ingen andel, og samarbeid gir aldri bedre plassering.
 
 ## Reglene
 

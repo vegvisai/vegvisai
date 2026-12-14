@@ -34,6 +34,17 @@ Private draft. Not published, not synced to GitHub. The rules behind it are in `
 
 A copy made to cheat (a hidden `fetch` to another host with the key, and a changed runtime) failed 6 checks (2026-11-27).
 
+## Design notes (advice, never a failure)
+
+AI apps read every tool's description in every conversation, and they pick the wrong tool more often when there are many tools that look alike. The test also reports four design notes. They show as `note` in the report and do not stop packing or listing:
+
+1. **Few tools, each doing a whole job.** At most 10. One tool that does a job from start to end beats one tool per API endpoint.
+2. **Clear descriptions.** Each tool says what it does, when to use it and what it needs (60 characters or more), and no two descriptions are nearly the same.
+3. **Only what the job needs.** Open answers stay under 20,000 characters (about 5,000 tokens). Build answers from an allow-list of fields (rule 7), and let errors say what to do next.
+4. **Someone keeps it working.** `builder` and `source` are filled in, so users know who made it and where to report a fault.
+
+Use the MCP yourself in your own AI app before you list it.
+
 ## Limits
 
 - Claude Desktop on a computer only. Claude's phone apps cannot run a local MCP.
